@@ -183,12 +183,12 @@
 - [ ] Implement local account least-privilege and password policies — *S* — **B**
 - [ ] **Verification Test:** Re-attempt direct connection/access to employee PC from guest node; verify connection rejected — *M* — **C**
 
-**US-10 (#51) (3 pts) — As an application security engineer, I want web application defenses implemented so that web exploits are mitigated.** *(Sprint 5)*
+**US-10 (#51) (2 pts) — As an application security engineer, I want web application defenses implemented so that web exploits are mitigated.** *(Sprint 5)*
 - [ ] Harden DVWA security settings (increase security level to High/Impossible or implement input sanitization) — *S* — **C**
 - [ ] Implement reverse proxy / web application access controls restricting web portal management — *S* — **B**
 - [ ] **Verification Test:** Re-run identical web exploit payloads; verify HTTP 403 or sanitized responses with logs — *M* — **A**
 
-**US-11 (#52) (5 pts) — As a SOC analyst, I want Suricata IDS and Wazuh SIEM deployed so that network and endpoint attacks generate alerts.** *(Sprint 5)*
+**US-11 (#52) (3 pts) — As a SOC analyst, I want Suricata IDS and Wazuh SIEM deployed so that network and endpoint attacks generate alerts.** *(Sprint 5)*
 - [ ] Deploy Suricata IDS monitoring traffic across the network interfaces — *M* — **A**
 - [ ] Deploy Wazuh manager and configure Wazuh agents on the Linux server and Windows PC — *M* — **C**
 - [ ] Configure custom alert rules for reconnaissance scans and web exploitation attempts — *S* — **B**
