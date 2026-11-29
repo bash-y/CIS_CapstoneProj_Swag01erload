@@ -10,6 +10,8 @@ Defending a small café against **guest-network compromise, web application atta
 
 ---
 
+**New teammate?** Start with the [hands-on lab manual](Documentation/teammate-lab-manual.md) for Windows setup, service walkthroughs and practice reading project evidence.
+
 ## Scenario
 
 **Organization:** *SwagPc Café* — a small coffee shop that provides free guest Wi-Fi while maintaining internal employee workstations and a Linux business server hosting a café web application.

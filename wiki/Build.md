@@ -4,6 +4,8 @@ This document provides complete instructions for standing up the entire **SwagPc
 
 ---
 
+For a guided first session, use the [teammate lab manual](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/blob/main/Documentation/teammate-lab-manual.md).
+
 ## 1. Prerequisites
 
 * **Docker Desktop:** Version 24+ with Compose v2 enabled.
