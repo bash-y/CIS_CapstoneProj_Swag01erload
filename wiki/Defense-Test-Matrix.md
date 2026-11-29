@@ -32,3 +32,5 @@ With the same router policy on both runs, use `docker exec swagpc-kali ping -c 3
 | Login throttling and authorization (#109, #110) | Verify the lockout threshold, legitimate recovery, authorized operations and denial of unauthorized requests against the deployed controls. Dated paired results are missing. |
 | Suricata and Wazuh (#107) | Capture a fresh Suricata event with source and signature, its corresponding Wazuh event, and elapsed time against the 60-second target. The [Compose rule mount](../docker/docker-compose.yml) and WAF audit matches alone establish no delivery time. |
 | Native platforms (#103) | Native pfSense, tagged VLANs and Windows controls require platform evidence or a recorded rubric decision. See [Architecture](Architecture.md). |
+
+See [ZAP results and evidence gaps](ZAP-Results.md) for verified runner readiness and the outstanding scan and correlation evidence.
