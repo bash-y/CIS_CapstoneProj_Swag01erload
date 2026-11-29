@@ -2,7 +2,7 @@
 
 > **User stories:** US-23 (#134) owns this runbook. It documents the runner from US-19 (#130) and will document the scans from US-20 (#131) and US-21 (#132).
 > **Status: partial draft, not complete.**
-> - Sections 1 to 6 and 9 describe the runner that exists. They were run in a **Linux sandbox only** (see [Verification status](#10-verification-status)).
+> - Sections 1 to 6 and 9 describe the runner that exists. Runner setup was tested on Linux. The equivalent readiness checks passed on Windows Docker Desktop in an isolated lab (see [Verification status](#10-verification-status)).
 > - Sections 7 and 8 are **planned**: the authenticated scan (US-20) and the bounded active scans (US-21) are not implemented, and nothing here has been run for them.
 > - **No other teammate has followed this runbook yet.** Issue #134 cannot close until one does and the reproduction record in section 11 is filled in.
 
@@ -19,7 +19,7 @@ ZAP is a web application scanner. In this lab it plays the attacker's web toolin
 | Item | Value | Tested |
 |---|---|---|
 | Docker engine / Compose | 29.9.2 / 5.6.1 | Yes, on Linux 6.18 (sandbox) |
-| Docker Desktop on macOS or Windows | not recorded | **No** |
+| Docker Desktop on Windows | Engine 29.8.2 / Compose 5.6.0 | Yes, isolated runner with the firewall, WAF and DVWA |
 | Disk | about 5 GB free; the ZAP image is 3.7 GB | n/a |
 | Image | `zaproxy/zap-stable:2.17.0@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af` | Pulled and run |
 | Add-ons | 49, listed with versions in `configs/zap/addons.txt` (recorded 2026-11-22) | Compared by `check-ready.sh` |
@@ -94,7 +94,7 @@ The firewall has two modes (see [Lab Modes](Lab-Modes.md)). From the scanner:
 | WAF `http://192.168.20.15:8080/` | reachable | reachable |
 | DVWA direct `http://192.168.20.10/` | blocked | reachable |
 
-`check-ready.sh` (without `--no-lab`) tests this from inside the scanner container, which is the only valid proof of Guest reachability. A published host port such as `localhost:8081` is **not** proof. **This lab-dependent part has not been run** (see section 10).
+`check-ready.sh` (without `--no-lab`) tests this from inside the scanner container, which is the only valid proof of Guest reachability. A published host port such as `localhost:8081` is **not** proof. The equivalent checks passed from the runner in both modes on isolated Windows Docker Desktop. [Windows readiness](../evidence/build/us19-zap-windows-readiness-20261129.md)
 
 On Docker 28 or newer with bridge netfilter on, the host can drop Guest traffic before the firewall sees it. Then "blocked" results prove nothing. The WAF check is the positive control: if the scanner cannot reach the WAF in either mode, fix that before reading any other result. See [Lab Modes](Lab-Modes.md), Environment notes.
 
@@ -128,8 +128,9 @@ Not implemented. A **passive** scan only examines the requests and responses ZAP
 | Runner starts from the real compose file; runs as zap with no capabilities; one Guest interface; route to Business via the firewall; report folder writable; ZAP 2.17.0; 49 add-ons match | Verified on Linux 6.18, Docker 29.9.2 | `evidence/build/us19-zap-runner-lifecycle-20261122T203614Z.txt` |
 | Stop, start and recreation keep the report file and leave a sibling volume untouched | Verified in the same run (14 of 14 checks) | same file |
 | `check-ready.sh` fails on an extra network or a stopped container | Verified by hand, not saved as evidence | session log |
-| Scanner reaches the WAF through the firewall; DVWA direct blocked in defended mode and reachable in baseline | **NOT RUN.** The sandbox cannot build the firewall image (Alpine package CDN). | none |
-| macOS and Windows Docker Desktop | **NOT RUN** | none |
+| Scanner reaches WAF in both modes; the direct DVWA result matches each mode | Verified in the isolated Windows run. WAF HTTP 302 in both modes, DVWA HTTP 302 in baseline and timeout in defended. | [Windows readiness](../evidence/build/us19-zap-windows-readiness-20261129.md) |
+| Windows Docker Desktop runner and report volume | Verified with equivalent readiness checks in PowerShell; same report marker after stop and start | [Windows readiness](../evidence/build/us19-zap-windows-readiness-20261129.md) |
+| macOS Docker Desktop | **NOT RUN** | none |
 | Authenticated baseline scan, bounded active scans, expected outputs | **NOT IMPLEMENTED** (US-20, US-21) | none |
 
 ## 11. Reproduction record (required by #134)
