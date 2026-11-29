@@ -14,3 +14,21 @@ The Suricata signature was `SWAGPC RECON ICMP ping sweep from Guest to Business`
 For the isolated project, the dashboard query was a POST to `/api/console/proxy?path=wazuh-alerts-%2A%2F_search&method=POST` with the JSON search body and the `osd-xsrf` header. HTTP requests trusted the generated CA and used the dashboard certificate's DNS name. This run confirmed dashboard query results through the API. Browser interaction and independent 60-second timing acceptance are still to be checked in #107.
 
 The WAF and DVWA were the two endpoints on the App bridge in the three-network run. Their App-only exchanges bypass the Suricata sensor attached to the firewall. The disposable stack was stopped with its volumes intact. The original DVWA container remained running.
+
+## Follow-up on the installed café lab
+
+The Windows installer test started at **23:12:40.8145987 UTC**. Six ordinary ICMP requests from the local Guest container to the business server received zero replies. Suricata and the Wazuh manager then recorded the following matching results.
+
+| Field | Suricata sensor | Wazuh manager |
+|---|---|---|
+| Time on November 29, UTC | 23:12:42.108245 | 23:12:44.106000 |
+| Source | 192.168.10.50 | 192.168.10.50 |
+| Destination | 192.168.20.20 | 192.168.20.20 |
+| Suricata signature | 9000002 | 9000002 |
+| Wazuh rule | — | 86601 |
+
+[Wazuh manager capture](us11-wazuh-manager-alert-20261129T231244Z.png)
+
+A TLS-verified query to the indexer returned one document matching the rule IDs and test time window. An authenticated request to the dashboard Dev Tools API returned the same document, **RhGVKaIBeLMmKJKcFnWf**, with the timestamp, rule IDs and addresses shown above. Credentials stayed inside the manager container. The screenshots provide sensor and manager evidence. The API result separately establishes that the event was searchable through the dashboard.
+
+The sensor-to-manager log timestamp difference was approximately **2.0 seconds**. This comparison measures the recorded timestamps. The separate independent dashboard-visibility timing and browser check remain in [#107](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/issues/107).
