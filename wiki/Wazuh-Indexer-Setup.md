@@ -2,6 +2,25 @@
 
 The opt-in Wazuh setup connects Suricata's EVE log to the Wazuh manager, Filebeat, Wazuh Indexer, and the dashboard. The three Wazuh services use version 4.9.2 to match the café lab. The indexer stays on the Business network with no published host port.
 
+## Windows quick start for the full lab
+
+Use a local Docker Desktop Linux engine, Compose 2.24.4 or later, and Python 3. Start from a checkout containing this guide and the launcher. The full lab reserves Guest 192.168.10.0/24 and Business 192.168.20.0/24 and publishes its browser ports on loopback. Use a dedicated Docker engine if another project already occupies those subnets, café container names, or ports. See the engine prerequisites below.
+
+From PowerShell in the repository folder, paste:
+
+```powershell
+.\scripts\Start-CafeLab.ps1
+```
+
+This generates the local monitoring configuration on first use, starts the full lab in defended mode, checks the active firewall mode, and lists the services. Use the dashboard sign-in and indexer readiness checks below to confirm monitoring independently. The [browser-facing services](../README.md) and the employee portal can also be checked separately. Only use the explicit baseline mode in an isolated teaching lab.
+
+```powershell
+.\scripts\Start-CafeLab.ps1 -Action Status
+.\scripts\Start-CafeLab.ps1 -Action Stop
+```
+
+Stop retains containers, named volumes and the generated monitoring configuration. Keep the same checkout and engine when resuming. Use -Mode defended or -Mode baseline explicitly when selecting a mode.
+
 ## First startup
 
 Use a Bash terminal from the repository root with Python 3, Docker in Linux-container mode, and Compose 2.24.4 or newer. The indexer needs Linux `vm.max_map_count` of at least `262144` and its configuration allocates a 1 GiB Java heap. If the engine falls below this prerequisite, record the failure and have its administrator configure it. The generator needs access to GitHub, Docker Hub and Wazuh's certificate tooling.
