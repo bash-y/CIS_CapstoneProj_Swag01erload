@@ -4,7 +4,7 @@ Defending a small café against **guest-network compromise, web application atta
 
 * **Course:** CIS 3353 Computer Systems Security · Dr. Gonzalo D. Parra
 * **Commit approach:** **Individual Commits** *(unanimous team vote — declared on the proposal)*
-* **Project board:** [GitHub Project Board](https://github.com/users/bash-y/projects/7) · **Wiki report:** [GitHub Wiki](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/wiki)
+* **Project board:** [GitHub Project Board](https://github.com/users/bash-y/projects/7/views/7) · **Wiki report:** [Published final report](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/wiki/Final-Report)
 * **Overview dashboard:** [bash-y.github.io/CIS_CapstoneProj_Swag01erload](https://bash-y.github.io/CIS_CapstoneProj_Swag01erload/) · progress, open PRs, milestones and commits, refreshed on every push to `main` and every 6 hours
 * **Project dashboard:** an interactive Gantt, activity feed, board and analytics view that reads this repo's milestones, issues and commits. Download [`git_project-dashboard.html`](https://github.com/UIWCyber/UIW-PMD/blob/main/git_project-dashboard.html) from [UIW-PMD](https://github.com/UIWCyber/UIW-PMD), open it in a browser, then use **•••** → **Connect a project…** and paste `https://github.com/bash-y/CIS_CapstoneProj_Swag01erload`. Edits stay in your browser; use **Reload from GitHub** to pull the latest data.
 
@@ -196,14 +196,14 @@ Roles do **not** eliminate technical responsibilities. No member should be docum
 
 ## Individual Contribution Summary Table
 
-Contribution % = a member's story points ÷ team total story points. **This table must match the Project board** — discrepancies are investigated and the board wins. Update it as work completes.
+Contribution % uses assigned story points. The November 29 board audit counted canonical `user-story` issues and assigned non-story issues, excluding duplicate and not-planned closures. A shared task counts for each assignee. The [published contribution record](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/wiki/Contributions) distinguishes allocations from completed work.
 
-| **Member**     | **Story points** | **Contribution %** | **Key contributions (link issues/PRs)**               |
-| -------------- | ---------------: | -----------------: | ----------------------------------------------------- |
-| Ant Huynh (`@UiwAntHuynhCIS`) | 29 | 31.5% | #42 US-1 Setup, #44 US-3 pfSense Dual-VLAN Architecture, #49 US-8 pfSense Segmentation, #53 US-12 Docs & Evidence, US-22 (#133), US-24 (#135), US-25 (#143) |
-| Sebastian Cadena (`@bash-y`) | 36 | 39.1% | #43 US-2 Proposal & Topology, #45 US-4 Business Server & PC, #50 US-9 Windows Endpoint Hardening, #54 US-13 Presentation & Demo, #100 US-14 Discord PR Bot, #122 US-15 Skill Scanning, #124 US-16 Project Skills, US-17 (#127), US-19 (#130), US-23 (#134) |
-| joromanii (`@joromanii`) | 27 | 29.3% | #46 US-5 DVWA & Kali Attacker, #47 US-6 Reconnaissance, #48 US-7 Web Exploit & Pivot, #51 US-10 App Security, #52 US-11 Wazuh Monitoring, US-18 (#128), US-20 (#131), US-21 (#132) |
-| **Team total** | **92** | **100%** | 25 User Stories (#42–#54, #100, #122, #124, #127–#128, #130–#135, #143) |
+| **Member**     | **Assigned points** | **Assigned stories** | **Assigned non-story issues** | **Contribution %** | **Key contributions (link issues/PRs)**               |
+| -------------- | ---------------: | -----------------: | ----------------------------: | -----------------: | ----------------------------------------------------- |
+| Ant Huynh (`@UiwAntHuynhCIS`) | 29 | 7 | 20 | 31.5% | #42 US-1 Setup, #44 US-3 pfSense Dual-VLAN Architecture, #49 US-8 pfSense Segmentation, #53 US-12 Docs & Evidence, US-22 (#133), US-24 (#135), US-25 (#143) |
+| Sebastian Cadena (`@bash-y`) | 36 | 10 | 25 | 39.1% | #43 US-2 Proposal & Topology, #45 US-4 Business Server & PC, #50 US-9 Windows Endpoint Hardening, #54 US-13 Presentation & Demo, #100 US-14 Discord PR Bot, #122 US-15 Skill Scanning, #124 US-16 Project Skills, US-17 (#127), US-19 (#130), US-23 (#134) |
+| joromanii (`@joromanii`) | 27 | 8 | 10 | 29.3% | #46 US-5 DVWA & Kali Attacker, #47 US-6 Reconnaissance, #48 US-7 Web Exploit & Pivot, #51 US-10 App Security, #52 US-11 Wazuh Monitoring, US-18 (#128), US-20 (#131), US-21 (#132) |
+| **Team total** | **92** | **25** | | **100%** | 25 User Stories (#42–#54, #100, #122, #124, #127–#128, #130–#135, #143) |
 
 Member percentages are rounded independently to one decimal place.
 

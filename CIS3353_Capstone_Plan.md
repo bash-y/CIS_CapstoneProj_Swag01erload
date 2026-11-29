@@ -220,7 +220,7 @@
 |---|---|---|---|---|
 | **Ant Huynh** | `@UiwAntHuynhCIS` | US-1 (3), US-3 (5), US-8 (5), US-12 (partial / 5), US-22 (#133), US-24 (#135), US-25 (#143) | **29 pts** | **31.5%** |
 | **Sebastian Cadena** | `@bash-y` | US-2 (3), US-4 (5), US-9 (5), US-13 (partial / 5), US-14 (5), US-15 (2), US-16 (3), US-17 (#127), US-19 (#130), US-23 (#134) | **36 pts** | **39.1%** |
-| **joromanii** | `@joromanii` | US-5 (3), US-6 (5), US-7 (5), US-10 (partial / 5), US-18 (#128), US-20 (#131), US-21 (#132) | **27 pts** | **29.3%** |
+| **joromanii** | `@joromanii` | US-5 (3), US-6 (5), US-7 (5), US-10 (2), US-11 (3), US-18 (#128), US-20 (#131), US-21 (#132) | **27 pts** | **29.3%** |
 | **Total Team Backlog** | | **25 User Stories** | **92 pts** | **100%** |
 
 Member percentages are rounded independently to one decimal place.
