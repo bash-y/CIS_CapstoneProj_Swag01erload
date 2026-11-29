@@ -42,6 +42,10 @@ A plain `docker restart swagpc-firewall` keeps the mode the container was create
 | Live mode and configured mode differ | `bash lab.sh mode` | Someone ran a runtime script (below). `bash lab.sh defend` or `undefend` resets both to the same mode. |
 | Suricata is not capturing | `docker compose -f docker/docker-compose.yml ps suricata` | Suricata shares the firewall's network, so restart it after the firewall: `bash lab.sh defend`. |
 
+## Rebuilding Suricata
+
+The custom configuration and rule file are built into the pinned Suricata image so its startup script can set file ownership inside the container. After changing either file, rebuild with `docker compose -f docker/docker-compose.yml up -d --build suricata` using the current lab project and mode. Compose starts the firewall before Suricata and restarts Suricata after a Compose-managed firewall restart. Suricata logs are kept in the named volume.
+
 ## Runtime scripts are not persistent
 
 `defense/firewall/enable-segmentation.sh`, `disable-segmentation.sh`, `route-waf-only.sh` and `firewall-rules.sh` change the live rules only. A restart discards their changes and returns the firewall to its configured mode. Use `lab.sh defend` and `lab.sh undefend` for changes that must last. These scripts are still useful for quick, temporary experiments.
