@@ -77,7 +77,10 @@ if [ -n "$live" ] && [ "$live" = "$recorded" ]; then ok "$(printf '%s\n' "$live"
 else bad "add-on versions" "they differ from configs/zap/addons.txt; the image may have changed. Compare: diff <(docker exec -u zap $Z /zap/zap.sh -cmd -silent -addonlist | grep -P '\t') <(grep -v '^#' configs/zap/addons.txt)"; fi
 
 echo "--- the Guest path through the firewall"
-code() { zexec -u zap "$Z" curl -s -m 5 -o /dev/null -w '%{http_code}' "$1" 2>/dev/null; }
+# Ignore user curl settings and treat a redirect as a response from the original endpoint.
+code() {
+  zexec -u zap "$Z" curl --disable --no-location --max-redirs 0 -s -m 5 -o /dev/null -w '%{http_code}' "$1" 2>/dev/null
+}
 if [ "$LAB" = 0 ]; then
   skip "firewall mode, WAF reachable from the scanner, DVWA direct path matches the mode"
 else

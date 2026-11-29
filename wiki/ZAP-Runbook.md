@@ -133,6 +133,8 @@ Not implemented. A **passive** scan only examines the requests and responses ZAP
 | macOS Docker Desktop | **NOT RUN** | none |
 | Authenticated baseline scan, bounded active scans, expected outputs | **NOT IMPLEMENTED** (US-20, US-21) | none |
 
+The HTTP readiness probes explicitly stop at the original response, even if a local curl configuration requests redirect following. In an internal-only Docker fixture, a redirect returned HTTP 302 and the off-list destination recorded zero requests. A direct fixture control returned HTTP 200 and recorded one request. This covers setup probes. Scan navigation remains part of the separate scan procedures. [Redirect verification](../evidence/build/us19-zap-readiness-redirect-20261129.md)
+
 ## 11. Reproduction record (required by #134)
 
 Another teammate follows sections 2 to 6 and 9 in an isolated lab, then fills in a row. Scan sections can be added as US-20 and US-21 land.
