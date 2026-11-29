@@ -13,6 +13,8 @@ Welcome to the **SwagPc Café** Capstone Wiki for **CIS 3353: Computer Systems S
 
 ## Wiki Navigation
 
+**[[Final Report|Final Report]]** — Architecture, setup references, before-and-after results, and remaining acceptance work.
+
 1. [[Project Proposal|Proposal]] — Problem statement, threat model, course modules, and commit approach.
 2. [[Network Architecture & IP Plan|Architecture]] — Detailed VLAN layout, routing policies, and system topology.
 3. [[Environment Build Guide|Build]] — Lab build instructions and planned platform requirements.
