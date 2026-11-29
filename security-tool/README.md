@@ -40,7 +40,7 @@ Ant Huynh (@UiwAntHuynhCIS) owns the integration decisions and follow-ups below.
 
 | Capability and intended target | Project evidence or prerequisite | Decision |
 |---|---|---|
-| WAF-only routing on the base café stack | [Routed WAF run](../evidence/defense/waf-routed-verify-20261027T135519Z.txt); restore the actual previous policy (#145) and demonstrate it through the tool (#146). | Live enforcement and recovery demonstrated in the isolated fixture. Verification against #127's supported startup modes is pending. |
+| WAF-only routing on the base café stack | [Routed WAF run](../evidence/defense/waf-routed-verify-20261027T135519Z.txt); restore the actual previous policy (#145) and demonstrate it through the tool (#146). | Live enforcement and rollback passed against both merged #127 firewall modes in the isolated fixture. [Acceptance evidence](../evidence/verification/us25-waf-modes-20261129T210110Z.md). |
 | Guest isolation on the Alpine router | [Baseline and defended comparison](../evidence/verification/segmentation-before-after.md); finish allowed-flow and denial evidence (#104, #105). | Recovery demonstrated in the validation fixture. |
 | Alpine employee workstation | [Endpoint comparison](../evidence/verification/us9-endpoint-hardening.md); demonstrate identity checks, permitted business traffic and recovery. | Firewall recovery demonstrated in the validation fixture. |
 | Login throttling | Existing project issue #109 requires paired results for legitimate login, throttling and recovery. | Project prerequisite open. |
@@ -78,7 +78,7 @@ docker compose -p cafe-waf-validation -f docker/docker-compose.yml -f docker/doc
 
 From the repository root with the Windows tool built and the WAF service healthy, run `sh security-tool/verify-waf-live.sh` with a shell that can invoke Docker Desktop. Stop the fixture afterward with the same Compose project and files and the `stop` command.
 
-The November 22 run used Docker Engine 29.8.2 and implementation commit `e8bcb39`. Before apply and after rollback, the Guest reached the direct login page with HTTP 200. During enforcement the healthy WAF returned 200, a new direct connection timed out, and the deny counter increased. Repeated apply left the rules identical. The run also proved automatic restoration after a deliberately interrupted WAF return path. DVWA's configured default was Low before and after. The fixture is separate from the persistent startup modes tracked by #127, which still gate final acceptance of #146. [Live evidence](../evidence/verification/us25-waf-live-20261122T160650Z.txt).
+The November 22 run used Docker Engine 29.8.2 and implementation commit `e8bcb39`. Before apply and after rollback, the Guest reached the direct login page with HTTP 200. During enforcement the healthy WAF returned 200, a new direct connection timed out, and the deny counter increased. Repeated apply left the rules identical. The run also proved automatic restoration after a deliberately interrupted WAF return path. DVWA's configured default was Low before and after. The November 29 acceptance checked the executable against the merged baseline and defended policies using the isolated fixture. [Two-mode evidence](../evidence/verification/us25-waf-modes-20261129T210110Z.md). [Live evidence](../evidence/verification/us25-waf-live-20261122T160650Z.txt).
 
 ## Router and workstation firewall recovery (#150)
 
