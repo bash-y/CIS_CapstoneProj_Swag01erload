@@ -1,0 +1,7 @@
+- [[Home]]
+- [[Final Report]]
+- [[Architecture]]
+- [[Setup|Build]]
+- [[Testing and Verification|Testing-and-Verification]]
+- [[Defense Test Matrix|Defense-Test-Matrix]]
+- [Sprint plan and milestones](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/blob/main/CIS3353_Capstone_Plan.md#6-sprint-schedule-6-sprints--2-weeks)
