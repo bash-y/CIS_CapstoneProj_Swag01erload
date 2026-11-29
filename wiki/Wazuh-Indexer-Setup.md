@@ -21,6 +21,25 @@ This generates the local monitoring configuration on first use, starts the full 
 
 Stop retains containers, named volumes and the generated monitoring configuration. Keep the same checkout and engine when resuming. Use -Mode defended or -Mode baseline explicitly when selecting a mode.
 
+## macOS and Linux quick start for the full lab
+
+Use a local Docker engine with Linux containers, Compose 2.24.4 or later, Bash and Python 3. The Guest and Business subnets and loopback ports listed above need to be available. See the engine prerequisites below.
+
+From a terminal in the repository folder, paste:
+
+```bash
+bash scripts/start-cafe-lab.sh
+```
+
+The launcher sets up monitoring on first use, starts in defended mode, and waits for the firewall to confirm that mode. Check the employee portal and use the indexer and dashboard readiness steps below after startup.
+
+```bash
+bash scripts/start-cafe-lab.sh status
+bash scripts/start-cafe-lab.sh stop
+```
+
+Stop preserves the containers, named volumes and generated monitoring configuration. To resume, run the startup command again from the same checkout. In an isolated teaching lab, choose the intentionally vulnerable baseline with bash scripts/start-cafe-lab.sh start baseline.
+
 ## First startup
 
 Use a Bash terminal from the repository root with Python 3, Docker in Linux-container mode, and Compose 2.24.4 or newer. The indexer needs Linux `vm.max_map_count` of at least `262144` and its configuration allocates a 1 GiB Java heap. If the engine falls below this prerequisite, record the failure and have its administrator configure it. The generator needs access to GitHub, Docker Hub and Wazuh's certificate tooling.
