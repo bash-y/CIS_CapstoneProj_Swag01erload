@@ -21,3 +21,5 @@ The [defense test matrix](Defense-Test-Matrix.md) records the October 27, 2026 r
 | Login page | Authenticated result |
 |---|---|
 | ![DVWA login page](../evidence/attack/dvwa-login-page.png) | ![DVWA baseline result page](../evidence/attack/dvwa-cmdi-result.png) |
+
+See [ZAP results and evidence gaps](ZAP-Results.md) for verified runner readiness and the outstanding scan and correlation evidence.

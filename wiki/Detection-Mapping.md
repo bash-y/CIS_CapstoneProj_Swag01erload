@@ -54,3 +54,5 @@ docker exec -d swagpc-firewall tcpdump -i any -U -s 0 -w /tmp/attack.pcap 'tcp p
 bash scripts/testing/verify-waf.sh
 docker exec swagpc-firewall pkill tcpdump
 docker exec swagpc-waf cat /var/log/modsecurity/audit/audit.log
+
+See [ZAP results and evidence gaps](ZAP-Results.md) for verified runner readiness and the outstanding scan and correlation evidence.
