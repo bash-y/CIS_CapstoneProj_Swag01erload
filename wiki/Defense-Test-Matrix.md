@@ -32,3 +32,7 @@ With the same router policy on both runs, use `docker exec swagpc-kali ping -c 3
 | Login throttling and authorization (#109, #110) | Verify the lockout threshold, legitimate recovery, authorized operations and denial of unauthorized requests against the deployed controls. Dated paired results are missing. |
 | Suricata and Wazuh (#107) | Capture a fresh Suricata event with source and signature, its corresponding Wazuh event, and elapsed time against the 60-second target. The [Compose rule mount](../docker/docker-compose.yml) and WAF audit matches alone establish no delivery time. |
 | Native platforms (#103) | Native pfSense, tagged VLANs and Windows controls require platform evidence or a recorded rubric decision. See [Architecture](Architecture.md). |
+
+### Custom Suricata rules (#77)
+
+The [synthetic replay](../evidence/defense/us11-suricata-rules-replay-20261122T202639Z.txt) loaded all 11 custom rules after the fix to SID 9000011 and recorded alerts for three traffic categories. The separate live ICMP result above covers SID 9000002. Corresponding Wazuh delivery remains open under #107.

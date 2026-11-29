@@ -21,3 +21,7 @@ The [defense test matrix](Defense-Test-Matrix.md) records the October 27, 2026 r
 | Login page | Authenticated result |
 |---|---|
 | ![DVWA login page](../evidence/attack/dvwa-login-page.png) | ![DVWA baseline result page](../evidence/attack/dvwa-cmdi-result.png) |
+
+### Related verification guides
+
+[Lab modes](Lab-Modes.md) documents the firewall mode checks. The [ZAP runbook](ZAP-Runbook.md) records setup and readiness evidence. Independent reproduction remains open under #134.
