@@ -6,14 +6,13 @@ mode=defended
 if [ "$action" = start ]; then mode=${2:-defended}; fi
 
 usage() {
-    printf 'Usage: bash scripts/start-cafe-lab.sh [start [defended|baseline]|status|stop|uninstall|reset --delete-data]\n' >&2
+    printf 'Usage: bash scripts/start-cafe-lab.sh [start [defended|baseline]|status|stop]\n' >&2
     exit 2
 }
 
 case "$action" in
     start) [ "$#" -le 2 ] || usage ;;
-    status|stop|uninstall) [ "$#" -eq 1 ] || usage ;;
-    reset) [ "$#" -eq 2 ] && [ "$2" = --delete-data ] || usage ;;
+    status|stop) [ "$#" -eq 1 ] || usage ;;
     *) usage ;;
 esac
 case "$mode" in
@@ -65,7 +64,5 @@ if [ ! -f .cafe-wazuh/lab.env ]; then
 fi
 case "$action" in
     stop) "${compose[@]}" stop ;;
-    uninstall) "${compose[@]}" --profile '*' config --quiet && "${compose[@]}" --profile '*' down ;;
-    reset) "${compose[@]}" --profile '*' config --quiet && "${compose[@]}" --profile '*' down --volumes ;;
     status) "${compose[@]}" ps -a ;;
 esac

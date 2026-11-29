@@ -40,31 +40,49 @@ bash scripts/start-cafe-lab.sh stop
 
 Stop preserves the containers, named volumes and generated monitoring configuration. To resume, run the startup command again from the same checkout. In an isolated teaching lab, choose the intentionally vulnerable baseline with bash scripts/start-cafe-lab.sh start baseline.
 
-## Uninstall or reset the launcher-managed lab
+## Reinstall from Docker Desktop
 
-Both launchers use the Compose project `swagpc-cafe`. Use the same local Docker engine and checkout when managing it. Its resource names are scoped to that project. If an older lab still occupies the required subnets or loopback ports, use a separate local engine or plan a migration before installing. A fresh copy of this repository on the same engine shares the same project name.
+The launchers create one Compose project named swagpc-cafe. To manually
+reinstall it, stop that group in Docker Desktop, expand it, and remove its
+service containers. Keep the project’s named volumes if you want to
+retain Wazuh data. Removing the DVWA container discards its database in
+this lab. For a clean data reset, also remove only the volumes whose names
+start with swagpc-cafe_. The optional cleanup scripts below can do this
+by project.
 
-| Action | Effect |
-|---|---|
-| Stop | Stops the containers and keeps their writable layers and volumes. |
-| Uninstall | Removes the project's containers and networks. Named data volumes are kept. Data inside a removed container, including the DVWA database in this lab, is discarded. |
-| Reset | Removes the project's containers, networks, and Compose volumes. Dashboard and monitoring data stored in those volumes will be lost. |
+From the same checkout, run the setup command in the quick start above.
+It recreates missing containers and networks, uses any retained named
+volumes, and reuses the local Wazuh certificates and passwords.
+
+## Optional cleanup scripts
+
+Setup and cleanup are separate. Use these commands only when you want
+cleanup from the terminal. The default removes the project containers
+and networks while keeping named volumes. The data flag also removes
+the project volumes, including stored Wazuh data.
 
 Windows PowerShell:
 
 ```powershell
-.\scripts\Start-CafeLab.ps1 -Action Uninstall
-.\scripts\Start-CafeLab.ps1 -Action Reset -DeleteData
+.\scripts\Remove-CafeLab.ps1
+.\scripts\Remove-CafeLab.ps1 -DeleteData
 ```
 
 macOS and Linux:
 
 ```bash
-bash scripts/start-cafe-lab.sh uninstall
-bash scripts/start-cafe-lab.sh reset --delete-data
+bash scripts/remove-cafe-lab.sh
+bash scripts/remove-cafe-lab.sh --delete-data
 ```
 
-Choose one of these actions, then run the regular startup command to reinstall. The launcher keeps cached Docker images and the generated local Wazuh certificates and passwords. For a new monitoring identity, reset the project first, then start from a fresh checkout so setup generates a new `.cafe-wazuh` directory. Use Compose service names when checking the namespaced install. For example, from the launcher's checkout:
+Use the same local Docker engine and checkout that started the lab.
+Multiple checkouts on one engine use the same project name. Older lab
+projects still need separate handling if they occupy the required
+subnets or ports. Cached images and generated local credentials remain
+available for the next install. To create new credentials too, first
+reset the project’s volumes and then start from a fresh checkout.
+
+To check the reinstalled employee portal:
 
 ```bash
 docker compose -p swagpc-cafe --env-file .cafe-wazuh/lab.env -f docker/docker-compose.yml -f docker/docker-compose.wazuh.yml -f docker/docker-compose.install.yml exec -T workstation curl -fsS http://192.168.20.20/

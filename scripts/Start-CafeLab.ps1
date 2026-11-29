@@ -1,18 +1,11 @@
 param(
-    [ValidateSet('Start', 'Status', 'Stop', 'Uninstall', 'Reset')]
+    [ValidateSet('Start', 'Status', 'Stop')]
     [string]$Action = 'Start',
     [ValidateSet('defended', 'baseline')]
-    [string]$Mode = 'defended',
-    [switch]$DeleteData
+    [string]$Mode = 'defended'
 )
 
 $ErrorActionPreference = 'Stop'
-if ($Action -eq 'Reset' -and -not $DeleteData) {
-    throw 'Reset deletes the swagpc-cafe Docker volumes. Add -DeleteData to confirm.'
-}
-if ($DeleteData -and $Action -ne 'Reset') {
-    throw '-DeleteData is only valid with -Action Reset.'
-}
 $root = Split-Path -Parent $PSScriptRoot
 $oldProject = $env:COMPOSE_PROJECT_NAME
 Push-Location $root
@@ -64,14 +57,8 @@ try {
     if (-not (Test-Path -LiteralPath '.cafe-wazuh/lab.env')) {
         throw 'The monitoring configuration is missing. Run commands from the checkout that started this lab.'
     }
-    if ($Action -in 'Uninstall', 'Reset') {
-        docker @compose --profile '*' config --quiet
-        if ($LASTEXITCODE -ne 0) { throw 'Compose configuration validation failed. Nothing was removed.' }
-    }
     switch ($Action) {
         'Stop' { docker @compose stop }
-        'Uninstall' { docker @compose --profile '*' down }
-        'Reset' { docker @compose --profile '*' down --volumes }
         default { docker @compose ps -a }
     }
     if ($LASTEXITCODE -ne 0) { throw "Could not complete $Action. See the Docker output above." }
