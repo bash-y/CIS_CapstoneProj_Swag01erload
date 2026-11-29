@@ -2,16 +2,18 @@
 set -e
 
 action=${1:-start}
-mode=${2:-defended}
+mode=defended
+if [ "$action" = start ]; then mode=${2:-defended}; fi
 
 usage() {
-    printf 'Usage: bash scripts/start-cafe-lab.sh [start [defended|baseline]|status|stop]\n' >&2
+    printf 'Usage: bash scripts/start-cafe-lab.sh [start [defended|baseline]|status|stop|uninstall|reset --delete-data]\n' >&2
     exit 2
 }
 
 case "$action" in
     start) [ "$#" -le 2 ] || usage ;;
-    status|stop) [ "$#" -eq 1 ] || usage ;;
+    status|stop|uninstall) [ "$#" -eq 1 ] || usage ;;
+    reset) [ "$#" -eq 2 ] && [ "$2" = --delete-data ] || usage ;;
     *) usage ;;
 esac
 case "$mode" in
@@ -20,10 +22,12 @@ case "$mode" in
 esac
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+export COMPOSE_PROJECT_NAME=swagpc-cafe
 compose=(
-    docker compose --env-file .cafe-wazuh/lab.env
+    docker compose --project-name swagpc-cafe --env-file .cafe-wazuh/lab.env
     -f docker/docker-compose.yml
     -f docker/docker-compose.wazuh.yml
+    -f docker/docker-compose.install.yml
 )
 
 if [ "$action" = start ]; then
@@ -59,8 +63,9 @@ if [ ! -f .cafe-wazuh/lab.env ]; then
     printf 'No monitoring configuration in this checkout. Start the lab first.\n' >&2
     exit 1
 fi
-if [ "$action" = stop ]; then
-    "${compose[@]}" stop
-else
-    "${compose[@]}" ps -a
-fi
+case "$action" in
+    stop) "${compose[@]}" stop ;;
+    uninstall) "${compose[@]}" --profile '*' config --quiet && "${compose[@]}" --profile '*' down ;;
+    reset) "${compose[@]}" --profile '*' config --quiet && "${compose[@]}" --profile '*' down --volumes ;;
+    status) "${compose[@]}" ps -a ;;
+esac

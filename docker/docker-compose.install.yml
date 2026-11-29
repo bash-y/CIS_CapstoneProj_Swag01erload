@@ -1,0 +1,36 @@
+# Remove global names so the launchers own a single Compose project.
+services:
+  kali:
+    container_name: !reset null
+  firewall:
+    container_name: !reset null
+  dvwa:
+    container_name: !reset null
+  business-server:
+    container_name: !reset null
+  waf:
+    container_name: !reset null
+  workstation:
+    container_name: !reset null
+  wazuh:
+    container_name: !reset null
+  dashboard:
+    container_name: !reset null
+  suricata:
+    volumes:
+      - suricata_config:/etc/suricata
+      - suricata_state:/var/lib/suricata
+      - suricata_runtime:/var/run/suricata
+    container_name: !reset null
+  zap:
+    container_name: !reset null
+networks:
+  guest-net:
+    name: !reset null
+  business-net:
+    name: !reset null
+
+volumes:
+  suricata_config:
+  suricata_state:
+  suricata_runtime:

@@ -1,18 +1,28 @@
 param(
-    [ValidateSet('Start', 'Status', 'Stop')]
+    [ValidateSet('Start', 'Status', 'Stop', 'Uninstall', 'Reset')]
     [string]$Action = 'Start',
     [ValidateSet('defended', 'baseline')]
-    [string]$Mode = 'defended'
+    [string]$Mode = 'defended',
+    [switch]$DeleteData
 )
 
 $ErrorActionPreference = 'Stop'
+if ($Action -eq 'Reset' -and -not $DeleteData) {
+    throw 'Reset deletes the swagpc-cafe Docker volumes. Add -DeleteData to confirm.'
+}
+if ($DeleteData -and $Action -ne 'Reset') {
+    throw '-DeleteData is only valid with -Action Reset.'
+}
 $root = Split-Path -Parent $PSScriptRoot
+$oldProject = $env:COMPOSE_PROJECT_NAME
 Push-Location $root
 try {
+    $env:COMPOSE_PROJECT_NAME = 'swagpc-cafe'
     $compose = @(
-        'compose', '--env-file', '.cafe-wazuh/lab.env',
+        'compose', '--project-name', 'swagpc-cafe', '--env-file', '.cafe-wazuh/lab.env',
         '-f', 'docker/docker-compose.yml',
-        '-f', 'docker/docker-compose.wazuh.yml'
+        '-f', 'docker/docker-compose.wazuh.yml',
+        '-f', 'docker/docker-compose.install.yml'
     )
     if ($Action -eq 'Start') {
         $engine = docker info --format '{{.OSType}}'
@@ -51,12 +61,21 @@ try {
             $env:LAB_MODE = $previousMode
         }
     }
-    if ($Action -eq 'Stop') {
-        docker @compose stop
-    } else {
-        docker @compose ps -a
+    if (-not (Test-Path -LiteralPath '.cafe-wazuh/lab.env')) {
+        throw 'The monitoring configuration is missing. Run commands from the checkout that started this lab.'
+    }
+    if ($Action -in 'Uninstall', 'Reset') {
+        docker @compose --profile '*' config --quiet
+        if ($LASTEXITCODE -ne 0) { throw 'Compose configuration validation failed. Nothing was removed.' }
+    }
+    switch ($Action) {
+        'Stop' { docker @compose stop }
+        'Uninstall' { docker @compose --profile '*' down }
+        'Reset' { docker @compose --profile '*' down --volumes }
+        default { docker @compose ps -a }
     }
     if ($LASTEXITCODE -ne 0) { throw "Could not complete $Action. See the Docker output above." }
 } finally {
+    $env:COMPOSE_PROJECT_NAME = $oldProject
     Pop-Location
 }
