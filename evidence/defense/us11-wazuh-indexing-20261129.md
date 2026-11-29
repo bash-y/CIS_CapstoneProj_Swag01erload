@@ -31,4 +31,10 @@ The Windows installer test started at **23:12:40.8145987 UTC**. Six ordinary ICM
 
 A TLS-verified query to the indexer returned one document matching the rule IDs and test time window. An authenticated request to the dashboard Dev Tools API returned the same document, **RhGVKaIBeLMmKJKcFnWf**, with the timestamp, rule IDs and addresses shown above. Credentials stayed inside the manager container. The screenshots provide sensor and manager evidence. The API result separately establishes that the event was searchable through the dashboard.
 
-The sensor-to-manager log timestamp difference was approximately **2.0 seconds**. This comparison measures the recorded timestamps. The separate independent dashboard-visibility timing and browser check remain in [#107](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/issues/107).
+The sensor-to-manager log timestamp difference was approximately **2.0 seconds**. This comparison measures the recorded timestamps. The independent dashboard-visibility timing remains in [#107](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/issues/107).
+
+### Browser verification
+
+The presenter opened Wazuh Discover and expanded the matching alert in the browser. The [Discover screenshot](us11-wazuh-discover-alert-20261129T231244Z.png) shows Wazuh rule 86601, Suricata signature 9000002, source 192.168.10.50, destination 192.168.20.20, and the 17:12:44.106 Central alert timestamp (23:12:44.106 UTC). This confirms the recorded event could be found by a person in the dashboard. The screenshot was taken after the initial test, so it establishes browser visibility without measuring when the alert first became visible.
+
+The displayed data.alert.action value of allowed belongs to Suricata's passive alert record. Use the router's rule and counters or the ping outcome to describe network enforcement.
