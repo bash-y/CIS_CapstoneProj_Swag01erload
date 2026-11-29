@@ -11,6 +11,23 @@ Use with the [presentation](swagpc-capstone.html). The six-minute schedule is a 
 | 4:45–5:30 | **Endpoint.** Explain why the workstation comparison used open routing. Show the host counters so the audience can identify which device enforced the policy. | [Alpine endpoint comparison](../../evidence/verification/us9-endpoint-hardening.md). Three ping replies before hardening, 100% loss afterward, six matches on each host LOG and DROP rule. |
 | 5:30–6:00 | **Close.** Name what still needs evidence: a correlated router denial (#104) and end-to-end Suricata-to-Wazuh delivery (#107). | Use the Outcomes slide. Keep the 60-second detection target labeled as a target. |
 
+## Run the employee portal live on Windows
+
+From the repository root in PowerShell, use the project's validation overlay with the base Compose file. It gives the café networks their own names and keeps the Business subnet at `192.168.20.0/24`. Use Docker Desktop with Linux containers on a local engine. Compose 2.24.4 or newer supports the overlay.
+
+```powershell
+$cafe = @('-p', 'cafe-waf-validation', '-f', 'docker/docker-compose.yml', '-f', 'docker/docker-compose.waf-validation.yml')
+docker compose @cafe config --quiet
+if ($LASTEXITCODE -ne 0) { throw 'Check the Compose configuration before continuing.' }
+docker compose @cafe up -d --no-recreate business-server workstation
+if ($LASTEXITCODE -ne 0) { throw 'The employee portal services did not start.' }
+docker compose @cafe exec -T workstation curl --noproxy '*' --retry 5 --retry-connrefused --max-time 5 -fsS -o /dev/null -w 'Employee portal HTTP %{http_code}\n' http://192.168.20.20/
+```
+
+Expect `Employee portal HTTP 200`. The request goes from the employee workstation at `192.168.20.25` to the business server at `192.168.20.20`. Show the terminal result. This overlay keeps the portal inside Docker. The first startup may download and build the validation image. On repeat runs `--no-recreate` reuses the pair, so use the checkout that created it if you need the bind-mounted portal content from that checkout.
+
+If Docker reports an overlapping address pool, check which network already owns `192.168.20.0/24`. Reuse the café validation project if it owns the subnet, or use a clean local Docker engine if another lab owns it. Keep existing containers and networks in place. After the walkthrough, `docker compose @cafe stop workstation business-server` stops only these two services.
+
 ## Evidence provenance and rehearsal record
 
 The build artifact records `sh scripts/testing/verify-workstation-to-server.sh`. For segmentation, the direct-check artifact records the Guest probes against DVWA at `192.168.20.10`, including HTTP on port 80 and ping. For the three-segment result, the [network layout](../../wiki/Network-Segmentation.md) identifies the WAF verification script and topology parameters. The linked evidence is historical; the exact runtime checkout SHA is absent from these records. Git revisions containing the build, segmentation comparison, WAF result and endpoint comparison are respectively `a292e25`, `d322576`, `ff42af2` and `c9a8b81`.
