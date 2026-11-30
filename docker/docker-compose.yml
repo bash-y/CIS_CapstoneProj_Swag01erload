@@ -161,6 +161,11 @@ services:
       # Suricata writes eve.json into the suricata_logs volume; mount it here
       # read-only so the manager's logcollector can ingest it (US-11 #129).
       - suricata_logs:/var/log/suricata:ro
+      # Pre-seed files the manager image (amd64, emulated on arm64) does not
+      # reliably create at startup. Without ar.conf, wazuh-analysisd crashes
+      # (CRITICAL 1202) and takes the whole pipeline down (US-11 #52).
+      - ../configs/monitoring/wazuh/ar.conf:/var/ossec/etc/shared/ar.conf
+      - ../configs/monitoring/wazuh/rules:/var/ossec/etc/rules:ro
     networks:
       business-net:
         ipv4_address: 192.168.20.100
