@@ -1,6 +1,6 @@
 # Final demo cue sheet
 
-Use with the [presentation](swagpc-capstone.html). The six-minute schedule is a presenter target. The observations below come from October 27, 2026. Record fresh timings and outcomes separately during the team rehearsal.
+Use with the [presentation](swagpc-capstone.html). The six-minute schedule is a presenter target. The observations below come from October 27, 2026. The November 29 manual-led walkthrough is recorded below.
 
 | Elapsed target | Slide and presenter cue | Evidence to show |
 |---|---|---|
@@ -32,7 +32,11 @@ If Docker reports an overlapping address pool, check which network already owns 
 
 The build artifact records `sh scripts/testing/verify-workstation-to-server.sh`. For segmentation, the direct-check artifact records the Guest probes against DVWA at `192.168.20.10`, including HTTP on port 80 and ping. For the three-segment result, the [network layout](../../wiki/Network-Segmentation.md) identifies the WAF verification script and topology parameters. The linked evidence is historical; the exact runtime checkout SHA is absent from these records. Git revisions containing the build, segmentation comparison, WAF result and endpoint comparison are respectively `a292e25`, `d322576`, `ff42af2` and `c9a8b81`.
 
-Choose a live demo or present the slides and saved screenshots while speaking. The presenter can rehearse alone. Open the deck in presentation view and check that the diagram, baseline and defended results are readable. Note the UTC start and finish, actual duration, slide numbers, observations and source links. Identify the revision and mode for each example where known. Label saved evidence with its original date. For live checks, record service readiness, commands, and expected and actual results. If a service fails, switch to its saved result and note the interruption. Reuse applicable evidence from #128. Link the deck, cue sheet, evidence index and rehearsal notes in #108 after the run. Video is optional.
+## November 29 walkthrough — Ant Huynh
+
+Ant reported following the instructional manual on his installed café lab and successfully reproducing the walkthrough. This manual-led run is the team's rehearsal record for #108. The **Issue #108 Rehearsal Guide** describes the comparison: Guest access to DVWA before and after segmentation, with employee and approved web-firewall access available. The [teammate manual](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/blob/2b2aeb4b21e732443da309d1779e42ea62c2a7a5/Documentation/teammate-lab-manual.md) explains setup, the request path and monitoring. The October results above provide the saved before/after comparison.
+
+Ant's [Wazuh Discover screenshot](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/blob/733ee4862fede1642f2b4d991396b82f4901d81d/evidence/defense/us11-wazuh-discover-alert-20261129T231244Z.png) records a matching Guest-to-Business event from 192.168.10.50 to 192.168.20.20, Suricata signature 9000002 and Wazuh rule 86601. The separate employee portal preflight below records HTTP 200. Ant did not supply a duration, a per-step live result list, or a slide-view check.
 
 
 ## Presenter preflight, November 29, 2026 (Central)
@@ -43,4 +47,4 @@ Choose a live demo or present the slides and saved screenshots while speaking. T
 docker exec swagpc-cafe-workstation-1 wget -S -O /dev/null -T 5 http://192.168.20.20/
 ```
 
-This preflight covers the employee portal. Record the presenter's actual start and finish times and presentation-view observations during the spoken rehearsal.
+This preflight covers the employee portal.
