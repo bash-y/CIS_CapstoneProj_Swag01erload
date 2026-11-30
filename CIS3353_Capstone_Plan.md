@@ -174,11 +174,12 @@ The team selected Docker bridge networks and an Alpine router for the submitted 
 - [ ] #147 Qualify segmentation and Alpine endpoint controls — M — A
 - [ ] #148 Record prerequisites and eligibility for future integrations — M — A
 
-**US-8 (#49) (5 pts) — As a network security engineer, I want pfSense firewall segmentation so that guest traffic cannot reach business assets.** *(Sprint 4)*
-- [ ] Configure pfSense firewall rules: `GUEST -> BUSINESS` DENY and LOG — *S* — **A**
-- [ ] Configure rule: `GUEST -> INTERNET` ALLOW (captive/isolated guest access) — *S* — **A**
-- [ ] Configure rule: `BUSINESS -> INTERNET` and `EMPLOYEE -> SERVER` ALLOW — *S* — **B**
-- [ ] **Verification Test:** Re-run Nmap and ping from Kali on Guest to Business; verify packets dropped and logged — *M* — **C**
+**US-8 (#49) (5 pts) — As the café operator, I want the Alpine router to isolate guests from staff services while allowing access to the public login page through the WAF.** *(Sprint 4)*
+- [x] Allow the Guest network to reach the WAF login page (HTTP 200).
+- [x] Log and drop direct Guest traffic to the staff portal (timeout and matching router counter increases).
+- [x] Allow the employee workstation to reach the same staff portal (HTTP 200).
+
+The original proposal included native pfSense and a separate WAN. The team selected Docker Guest and Business networks for submission. Instructor acceptance of the substitution is unconfirmed. [Installed-lab verification](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/blob/1107861765fdad2fc9a792c24b262b444961846c/evidence/verification/us8-installed-cafe-20261130T021124Z.md).
 
 **US-9 (#50) (5 pts) — As an endpoint security engineer, I want endpoint defenses configured on the business workstation so that unauthorized access is blocked.** *(Sprint 4)*
 - [ ] Configure Windows Defender Firewall rules to restrict incoming connections to authorized subnets — *S* — **B**
