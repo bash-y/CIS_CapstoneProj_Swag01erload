@@ -1,0 +1,122 @@
+US-6 #47 Guest-to-Business recon (undefended)
+Date: 2026-11-30T20:26:02Z
+Host: Darwin 27.0.0, Docker engine 29.8.1
+Command: docker exec swagpc-kali bash /scripts/attack/recon-scan.sh
+----------------------------------------------------------------
+=== [ATTACK 1] Guest Network Reconnaissance ===
+Attacker: Kali Linux (192.168.10.50) on Guest VLAN 10
+Target:   Business Subnet (192.168.20.0/24)
+
+1. ARP scan of the local Guest segment (eth0)...
+Interface: eth0, type: EN10MB, MAC: 7e:08:a6:7c:18:cd, IPv4: 192.168.10.50
+Starting arp-scan 1.10.0 with 256 hosts (https://github.com/royhills/arp-scan)
+192.168.10.1	3a:ea:c2:dc:e0:3a	(Unknown: locally administered)
+192.168.10.254	3a:81:be:75:77:8b	(Unknown: locally administered)
+
+2 packets received by filter, 0 packets dropped by kernel
+Ending arp-scan 1.10.0: 256 hosts scanned in 1.865 seconds (137.27 hosts/sec). 2 responded
+
+2. Nmap host discovery (ping sweep) across the Business subnet...
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-11-30 20:26 +0000
+Nmap scan report for 192.168.20.1
+Host is up (0.000099s latency).
+Nmap scan report for 192.168.20.10
+Host is up (0.000035s latency).
+Nmap scan report for 192.168.20.15
+Host is up (0.000047s latency).
+Nmap scan report for 192.168.20.20
+Host is up (0.000073s latency).
+Nmap scan report for 192.168.20.25
+Host is up (0.00012s latency).
+Nmap scan report for 192.168.20.100
+Host is up (0.000063s latency).
+Nmap scan report for 192.168.20.101
+Host is up (0.000054s latency).
+Nmap scan report for 192.168.20.254
+Host is up (0.000029s latency).
+Nmap done: 256 IP addresses (8 hosts up) scanned in 3.97 seconds
+
+3. Nmap port & service scan of the Business subnet...
+Starting Nmap 7.991 ( https://nmap.org ) at 2026-11-30 20:26 +0000
+Nmap scan report for 192.168.20.1
+Host is up (0.000043s latency).
+
+PORT     STATE  SERVICE       VERSION
+22/tcp   closed ssh
+80/tcp   closed http
+443/tcp  closed https
+445/tcp  closed microsoft-ds
+3389/tcp closed ms-wbt-server
+8080/tcp closed http-proxy
+
+Nmap scan report for 192.168.20.10
+Host is up (0.000049s latency).
+
+PORT     STATE  SERVICE       VERSION
+22/tcp   closed ssh
+80/tcp   open   http          Apache httpd 2.4.25 ((Debian))
+443/tcp  closed https
+445/tcp  closed microsoft-ds
+3389/tcp closed ms-wbt-server
+8080/tcp closed http-proxy
+
+Nmap scan report for 192.168.20.15
+Host is up (0.000029s latency).
+
+PORT     STATE  SERVICE       VERSION
+22/tcp   closed ssh
+80/tcp   closed http
+443/tcp  closed https
+445/tcp  closed microsoft-ds
+3389/tcp closed ms-wbt-server
+8080/tcp open   http          nginx
+
+Nmap scan report for 192.168.20.20
+Host is up (0.000040s latency).
+
+PORT     STATE  SERVICE       VERSION
+22/tcp   closed ssh
+80/tcp   open   http          SimpleHTTPServer 0.6 (Python 3.10.12)
+443/tcp  closed https
+445/tcp  closed microsoft-ds
+3389/tcp closed ms-wbt-server
+8080/tcp closed http-proxy
+
+Nmap scan report for 192.168.20.25
+Host is up (0.00010s latency).
+
+PORT     STATE  SERVICE       VERSION
+22/tcp   closed ssh
+80/tcp   closed http
+443/tcp  closed https
+445/tcp  closed microsoft-ds
+3389/tcp closed ms-wbt-server
+8080/tcp closed http-proxy
+
+Nmap scan report for 192.168.20.100
+Host is up (0.000091s latency).
+
+PORT     STATE  SERVICE       VERSION
+22/tcp   closed ssh
+80/tcp   closed http
+443/tcp  closed https
+445/tcp  closed microsoft-ds
+3389/tcp closed ms-wbt-server
+8080/tcp closed http-proxy
+
+Nmap scan report for 192.168.20.254
+Host is up (0.000057s latency).
+
+PORT     STATE  SERVICE       VERSION
+22/tcp   closed ssh
+80/tcp   closed http
+443/tcp  closed https
+445/tcp  closed microsoft-ds
+3389/tcp closed ms-wbt-server
+8080/tcp closed http-proxy
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 256 IP addresses (7 hosts up) scanned in 10.27 seconds
+
+=== Reconnaissance Completed. Evidence saved to /evidence/attack ===
+Exit code: 0

@@ -1,0 +1,43 @@
+US-10 #110 broken access control before/after
+Date: 2026-11-30T20:40:24Z
+Host: Darwin 27.0.0, Docker engine 29.8.1
+Command: docker exec -e FIXTURE_URL=http://192.168.20.10/bac swagpc-kali bash /scripts/attack/broken-access-control.sh
+----------------------------------------------------------------
+================================================================
+ SwagPc Café — Broken Access Control Demonstration (US-10 #110)
+ Timestamp:   20261130_204024
+ Fixture URL: http://192.168.20.10/bac
+================================================================
+
+[*] Logging in as alice (staff) and admin (admin)...
+
+=== BEFORE — orders_vulnerable.php (no server-side authz) ===
+H1 Horizontal: alice reads BOB's order 1002 (should be denied)
+    -> HTTP 200 | {"owner":"bob","item":"Cold Brew","card_last4":"9876","total":3.75}
+V1 Vertical:   alice deletes order 1001 by sending role=admin (should be denied)
+    -> HTTP 200 | DELETED order 1001 as role=admin
+U1 Unauth:     no session reads order 1001 (should be denied)
+    -> HTTP 200 | {"owner":"alice","item":"Latte","card_last4":"4321","total":4.5}
+
+=== AFTER — orders_secure.php (server-side ownership + role, deny-by-default) ===
+H1 Horizontal: alice reads BOB's order 1002 -> expect HTTP 403
+    -> HTTP 403 | 403 not owner
+V1 Vertical:   alice deletes order 1001 with role=admin -> expect HTTP 403 (role ignored)
+    -> HTTP 403 | 403 admin only
+U1 Unauth:     no session reads order 1001 -> expect HTTP 401
+    -> HTTP 401 | 401 authentication required
+
+=== Positive controls — legitimate access must still work ===
+P1 Owner read: alice reads her OWN order 1001 -> expect HTTP 200 + record
+    -> HTTP 200 | {"owner":"alice","item":"Latte","card_last4":"4321","total":4.5}
+P2 Admin op:   admin deletes order 1002 -> expect HTTP 200
+    -> HTTP 200 | DELETED order 1002 by admin admin
+
+Interpretation:
+ - BEFORE leaks bob's record to alice and lets alice delete via role=admin.
+ - AFTER denies both (403) and unauth (401) with no protected data, while
+   the owner read and admin delete still succeed (200).
+ - A 403/401 here is APPLICATION authorization, separate from any WAF/network
+   management-path block (#79); keep the route reachable when testing this.
+Evidence saved to: /evidence/attack/broken-access-control-20261130_204024.txt
+Exit code: 0

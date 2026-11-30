@@ -1,0 +1,13 @@
+US-18 #128 segmentation firewall LOG+DROP counters
+Date: 2026-11-30T20:28:57Z
+Host: Darwin 27.0.0, Docker engine 29.8.1
+Command: docker exec swagpc-firewall iptables -L FORWARD -n -v
+----------------------------------------------------------------
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+    0     0 ACCEPT     tcp  --  *      *       192.168.10.0/24      192.168.20.15        tcp dpt:8080
+ 4064  154K LOG        all  --  *      *       192.168.10.0/24      192.168.20.0/24      LOG flags 0 level 4 prefix "FW-DROP-GUEST: "
+ 4064  154K DROP       all  --  *      *       192.168.10.0/24      192.168.20.0/24     
+    0     0 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0           
+Exit code: 0

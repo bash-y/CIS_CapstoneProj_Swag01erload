@@ -1,0 +1,20 @@
+US-5 #46 Kali to DVWA reachability (undefended)
+Date: 2026-11-30T20:25:47Z
+Host: Darwin 27.0.0, Docker engine 29.8.1
+Command: docker exec swagpc-kali bash /scripts/attack/check-kali-dvwa-reach.sh
+----------------------------------------------------------------
+=== [US-5 #46] Kali -> DVWA reachability (undefended) ===
+Attacker: Kali (Guest 192.168.10.50)   Target: DVWA 192.168.20.10
+
+1. ICMP to DVWA host:
+   [OK] host replies to ping
+
+2. TCP/80 open:
+   [OK] port 80 open
+
+3. HTTP GET of DVWA login page:
+   GET http://192.168.20.10/login.php -> HTTP 200
+   [OK] DVWA web app is reachable
+
+RESULT: PASS — Kali reaches the DVWA app across the undefended network (US-5 #46).
+Exit code: 0

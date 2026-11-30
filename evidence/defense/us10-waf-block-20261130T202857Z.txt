@@ -1,0 +1,19 @@
+US-10 #51 WAF blocks SQLi and cmd-injection
+Date: 2026-11-30T20:28:57Z
+Host: Darwin 27.0.0, Docker engine 29.8.1
+Command: docker exec swagpc-kali sh -c 
+echo "-- SQLi through WAF --"; curl -s -o /dev/null -w "SQLi -> HTTP %{http_code}
+" "http://192.168.20.15:8080/vulnerabilities/sqli/?id=1%27+UNION+SELECT+user,password+FROM+users%23&Submit=Submit";
+echo "-- cmd injection through WAF --"; curl -s -o /dev/null -w "CMDi -> HTTP %{http_code}
+" --data-urlencode "ip=127.0.0.1;cat /etc/passwd" --data-urlencode "Submit=Submit" "http://192.168.20.15:8080/vulnerabilities/exec/";
+echo "-- benign request through WAF --"; curl -s -o /dev/null -w "benign -> HTTP %{http_code}
+" "http://192.168.20.15:8080/login.php"
+
+----------------------------------------------------------------
+-- SQLi through WAF --
+SQLi -> HTTP 403
+-- cmd injection through WAF --
+CMDi -> HTTP 403
+-- benign request through WAF --
+benign -> HTTP 200
+Exit code: 0
