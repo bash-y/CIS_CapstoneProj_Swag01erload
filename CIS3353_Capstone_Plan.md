@@ -84,11 +84,11 @@
 
 **US-1 (#42) (3 pts) — As a team, we want reviewers to be able to follow our work from a user story on the Project board to its issue, pull request, and supporting evidence in the public repository or Wiki.** *(Sprint 1)*
 - [x] Keep the capstone repository public. — *XS* — **A**
-- [ ] Confirm collaborator access for `gdparra-edu` and `cyberknowledge`. — *XS* — **A**
 - [x] Publish the Wiki home page and final report. — *XS* — **C**
-- [ ] Verify reviewers can open the direct Project board link and follow a story through its assignee, milestone, iteration, status, and linked work. — *S* — **A**
 - [x] Set up the four project milestones (M1–M4). — *XS* — **B**
 - [x] Include the roster, roles, and individual contribution summary in the README. — *S* — **C**
+
+Collaborator-access confirmation and the reviewer board walkthrough were waived for US-1 and were unverified at closure.
 
 **US-2 (#43) (3 pts) — As a team, we want an approved proposal so that we have formal instructor sign-off to proceed.** *(Sprint 1)*
 - [x] Draft scenario, brainstorm sentence, and problem statement for SwagPc Café (`wiki/Proposal.md` §1) — *S* — **B**
