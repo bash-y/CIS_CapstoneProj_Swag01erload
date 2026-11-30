@@ -1,0 +1,175 @@
+SWAGPC CAFE — LIVE DEMO QUICK GUIDE
+WINDOWS POWERSHELL
+
+The live check shows three things: the Guest could reach DVWA in
+baseline mode, the same request timed out in defended mode, and the
+approved WAF route and private employee portal still worked. The
+monitoring check shows how a dropped packet can still produce an alert.
+
+1. OPEN THE PROJECT
+
+Use a dedicated local Docker engine with Linux containers, Docker
+Compose 2.24.4 or newer, and Python 3. Start Docker before opening the
+demo. Use the project folder that already started your lab, or extract
+the corrected installer ZIP and open a terminal in its SwagPc-Cafe
+folder. The fixed ZIP is revision f985195.
+
+https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/archive/f9851956670007a9103a6ec7bda41b82dfcf37d0.zip
+
+Paste these commands to check where you are:
+
+Test-Path -LiteralPath '.\docker\docker-compose.install.yml'
+docker context show
+docker version --format '{{.Server.Os}}'
+docker compose version
+
+Expect True for the file check and linux for the Docker server.
+Use your local engine. If an old lab already owns 192.168.10.0/24,
+192.168.20.0/24, or a published port, use the saved results or move
+to a dedicated lab engine. Keep other projects and their data intact.
+
+Paste this shortcut once per terminal window, from the project folder:
+
+function cafe { docker compose -p swagpc-cafe --env-file .cafe-wazuh/lab.env -f docker/docker-compose.yml -f docker/docker-compose.wazuh.yml -f docker/docker-compose.install.yml @args }
+
+2. BASELINE — SHOW WHAT THE GUEST COULD REACH
+
+Run baseline only on the isolated local teaching lab. Start it before
+you present so Docker has time to build images and start services.
+The launcher command uses a separate PowerShell process. A school or
+workplace execution policy can still take precedence.
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\scripts\Start-CafeLab.ps1" -Mode baseline
+
+After the launcher confirms baseline and the services are ready, paste:
+
+cafe ps -a
+cafe exec -T firewall sh /scripts/firewall/firewall-init.sh status
+cafe exec -T workstation curl --noproxy '*' --max-time 5 -fsS -o /dev/null -w 'Employee portal HTTP %{http_code}\n' http://192.168.20.20/
+cafe exec -T kali curl --noproxy '*' --max-time 5 -sS -o /dev/null -w 'Guest direct DVWA HTTP %{http_code}\n' http://192.168.20.10/
+
+Expect employee HTTP 200 and a Guest login redirect, typically HTTP
+302. Show the direct Guest result. Say, "The guest could contact DVWA
+directly and the website redirected it to sign in."
+
+3. DEFENDED — REPEAT THE SAME GUEST REQUEST
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\scripts\Start-CafeLab.ps1" -Mode defended
+
+When it reports defended mode, paste the following. The curl timeout
+is expected. Continue to the next line to show the second counter.
+
+cafe exec -T firewall sh /scripts/firewall/firewall-init.sh status
+cafe exec -T firewall iptables -L FORWARD -n -v -x
+cafe exec -T kali curl --noproxy '*' --max-time 5 -sS -o /dev/null -w 'Guest direct DVWA HTTP %{http_code}\n' http://192.168.20.10/
+cafe exec -T firewall iptables -L FORWARD -n -v -x
+cafe exec -T kali curl --noproxy '*' --max-time 5 -sS -o /dev/null -w 'Guest via WAF HTTP %{http_code}\n' http://192.168.20.15:8080/
+cafe exec -T workstation curl --noproxy '*' --max-time 5 -fsS -o /dev/null -w 'Employee portal HTTP %{http_code}\n' http://192.168.20.20/
+
+Expected:
+  • Direct Guest request — times out, usually HTTP 000 and curl exit 28.
+    Compare the two Guest-to-Business DROP counts. The count should rise.
+  • Guest through the WAF — a page or login redirect, usually 200 or 302.
+  • Employee through the Business network — HTTP 200.
+
+Say, "The router blocked the direct route. The WAF still serves normal
+web requests, and the employee can still use the private portal."
+
+Optional browser views on your own computer:
+  WAF login: http://127.0.0.1:8081/login.php
+  Employee portal: http://127.0.0.1:8090/
+The browser shows the pages. The commands inside Kali and the workstation
+show what those two network positions can access.
+
+For the SQL injection part, show the saved comparison in the deck.
+The saved WAF test shows HTTP 403 and zero returned rows for the tested
+request, plus HTTP 200 and one row for an ordinary lookup:
+https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/blob/main/evidence/defense/segmented-verify-20261027T143306Z.txt
+
+4. SIGN IN TO WAZUH BEFORE SHOWING MONITORING
+
+The dashboard runs locally on HTTPS port 5601. Open:
+https://127.0.0.1:5601/
+
+The certificate is issued for wazuh.dashboard. If you get a certificate
+warning, follow your lab’s local hostname and CA trust instructions
+before entering credentials. The project guide is here:
+https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/blob/f9851956670007a9103a6ec7bda41b82dfcf37d0/wiki/Wazuh-Indexer-Setup.md
+
+Username: admin
+
+Your password is generated locally. Copy the value from the folder that
+started this dashboard. The command puts it on your clipboard so you can
+paste it into the login box without printing it on screen.
+
+$entry = Select-String -LiteralPath '.\.cafe-wazuh\lab.env' -Pattern '^CAFE_INDEXER_PASSWORD=' -ErrorAction Stop | Select-Object -First 1; if ($entry) { Set-Clipboard -Value ($entry.Line -replace '^CAFE_INDEXER_PASSWORD=', ''); Write-Host 'Password copied.' } else { throw 'Dashboard password entry missing.' }
+
+If the file is missing, run the folder check in section 1. The `752cd90`
+folder is an older release. Use the folder that started the dashboard.
+If PowerShell shows >>, press Ctrl+C and paste the full line again.
+Keep .cafe-wazuh/lab.env, the password field, and any certificate keys
+out of the presentation and screenshots.
+
+Optional readiness check. It prints only the indexer status:
+cafe exec -T wazuh sh -c 'curl -fsS --max-time 8 --cacert /etc/ssl/root-ca.pem -u "$INDEXER_USERNAME:$INDEXER_PASSWORD" "$INDEXER_URL/_cluster/health?filter_path=status"'
+
+5. SHOW ONE EVENT IN SURICATA AND WAZUH
+
+Keep the lab defended. In the dashboard, open Discover and select
+wazuh-alerts-*. Set the time filter to Last 15 minutes. Then run this
+ordinary ping check to one business server in your own lab:
+
+[DateTimeOffset]::UtcNow.ToString('o')
+cafe exec -T kali ping -c 6 -i 0.25 -W 1 192.168.20.20
+
+Zero replies are expected. Wait a few seconds and print the latest
+matching Suricata event:
+
+cafe exec -T suricata sh -c 'grep 9000002 /var/log/suricata/eve.json | tail -n 1' | ConvertFrom-Json | Select-Object timestamp,src_ip,dest_ip,@{Name='SID';Expression={$_.alert.signature_id}} | Format-List
+
+Expect source 192.168.10.50, destination 192.168.20.20, and SID 9000002.
+Check that the event time is after your test start. In Discover, refresh
+and search:
+
+rule.id: 86601 AND data.alert.signature_id: 9000002
+
+Expand the result matching your source, destination, and time. Capture
+the result with the log details. Say, "The router dropped the traffic.
+Suricata saw it arrive, and Wazuh gave us a searchable record."
+
+The dashboard alert field called allowed describes the passive sensor
+record. The ping outcome and router counter show what the router blocked.
+The dashboard screenshot shows the event was visible when you checked.
+Record first visibility separately if someone independently times it.
+
+6. IF A CHECK FAILS, USE THE SAVED RESULT
+
+cafe ps -a
+cafe logs --tail 20 waf
+cafe logs --tail 20 suricata
+
+If startup or sign-in stalls, use these dated records and say you’re
+showing saved team evidence.
+
+Direct request before and after:
+https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/blob/main/evidence/verification/segmentation-ground-truth.txt
+Employee success and router drop count:
+https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/blob/main/evidence/verification/us8-verifier-20261123T012038Z.txt
+Matching Wazuh Discover screenshot:
+https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/blob/733ee4862fede1642f2b4d991396b82f4901d81d/evidence/defense/us11-wazuh-discover-alert-20261129T231244Z.png
+
+7. WRAP UP
+
+Leave the lab defended. To stop it and retain the data:
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ".\scripts\Start-CafeLab.ps1" -Action Stop
+
+For #108, record the actual rehearsal duration, whether each result was
+live or saved, and links or screenshots. The same before-and-after
+network checks support #127 and #128. The matched browser alert supports
+#107; its separate independent timing check still needs a measured result.
+
+#108: https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/issues/108
+#127: https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/issues/127
+#128: https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/issues/128
+#107: https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/issues/107
