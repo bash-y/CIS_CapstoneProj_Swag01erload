@@ -82,12 +82,13 @@
 
 ### Milestone 1 — Proposal Approved
 
-**US-1 (#42) (3 pts) — As a team, we want a configured private repo, board, and wiki so that our project is tracked from day one.** *(Sprint 1)*
-- [ ] Create private repository; add collaborators `gdparra-edu` and `cyberknowledge` — *XS* — **A**
-- [ ] Enable Wiki; initialize Home page and documentation structure — *XS* — **C**
-- [ ] Create GitHub Project board with Iterative Development template and 2-week iterations — *S* — **A**
-- [ ] Create the four milestones (M1–M4) in the GitHub repository — *XS* — **B**
-- [ ] Finalize README with team roster, roles, and Individual Contribution Summary Table — *S* — **C**
+**US-1 (#42) (3 pts) — As a team, we want reviewers to be able to follow our work from a user story on the Project board to its issue, pull request, and supporting evidence in the public repository or Wiki.** *(Sprint 1)*
+- [x] Keep the capstone repository public. — *XS* — **A**
+- [ ] Confirm collaborator access for `gdparra-edu` and `cyberknowledge`. — *XS* — **A**
+- [x] Publish the Wiki home page and final report. — *XS* — **C**
+- [ ] Verify reviewers can open the direct Project board link and follow a story through its assignee, milestone, iteration, status, and linked work. — *S* — **A**
+- [x] Set up the four project milestones (M1–M4). — *XS* — **B**
+- [x] Include the roster, roles, and individual contribution summary in the README. — *S* — **C**
 
 **US-2 (#43) (3 pts) — As a team, we want an approved proposal so that we have formal instructor sign-off to proceed.** *(Sprint 1)*
 - [x] Draft scenario, brainstorm sentence, and problem statement for SwagPc Café (`wiki/Proposal.md` §1) — *S* — **B**
