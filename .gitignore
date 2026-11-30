@@ -31,3 +31,7 @@ skill-scan-results/
 
 # ZAP local credentials (never commit)
 configs/zap/.env
+
+# Generated Wazuh credentials and certificates
+/.cafe-wazuh/
+/.cafe-wazuh-*/

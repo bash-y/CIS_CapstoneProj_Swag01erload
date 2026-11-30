@@ -1,0 +1,86 @@
+# Use with docker-compose.yml and the local configuration from setup-wazuh-indexer.py.
+services:
+  wazuh:
+    environment:
+      INDEXER_URL: https://wazuh.indexer:9200
+      INDEXER_USERNAME: admin
+      INDEXER_PASSWORD: ${CAFE_INDEXER_PASSWORD:?Run setup-wazuh-indexer.py and pass its env file}
+      FILEBEAT_SSL_VERIFICATION_MODE: full
+      SSL_CERTIFICATE_AUTHORITIES: /etc/ssl/root-ca.pem
+      SSL_CERTIFICATE: /etc/ssl/filebeat.pem
+      SSL_KEY: /etc/ssl/filebeat.key
+      API_USERNAME: wazuh-wui
+      API_PASSWORD: ${CAFE_WAZUH_API_PASSWORD:?Missing generated API password}
+    volumes: !override
+      - wazuh_data:/var/ossec/data
+      - wazuh_logs:/var/ossec/logs
+      - suricata_logs:/var/log/suricata:ro
+      - wazuh_api_configuration:/var/ossec/api/configuration
+      - wazuh_etc:/var/ossec/etc
+      - wazuh_queue:/var/ossec/queue
+      - filebeat_data:/var/lib/filebeat
+      - ../configs/monitoring/wazuh_ossec.conf:/wazuh-config-mount/etc/ossec.conf:ro
+      - ${CAFE_WAZUH_DIR}/certs/root-ca-manager.pem:/etc/ssl/root-ca.pem:ro
+      - ${CAFE_WAZUH_DIR}/certs/wazuh.manager.pem:/etc/ssl/filebeat.pem:ro
+      - ${CAFE_WAZUH_DIR}/certs/wazuh.manager-key.pem:/etc/ssl/filebeat.key:ro
+    networks:
+      business-net:
+        aliases:
+          - wazuh.manager
+
+  wazuh-indexer:
+    image: wazuh/wazuh-indexer:4.9.2@sha256:654bd546b92627974ac65f97836665a387647d6a299bc4c55614620bec1b56de
+    hostname: wazuh.indexer
+    environment:
+      OPENSEARCH_JAVA_OPTS: -Xms1g -Xmx1g
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - wazuh_indexer_data:/var/lib/wazuh-indexer
+      - ${CAFE_WAZUH_DIR}/certs/root-ca.pem:/usr/share/wazuh-indexer/certs/root-ca.pem:ro
+      - ${CAFE_WAZUH_DIR}/certs/wazuh.indexer-key.pem:/usr/share/wazuh-indexer/certs/wazuh.indexer.key:ro
+      - ${CAFE_WAZUH_DIR}/certs/wazuh.indexer.pem:/usr/share/wazuh-indexer/certs/wazuh.indexer.pem:ro
+      - ${CAFE_WAZUH_DIR}/certs/admin.pem:/usr/share/wazuh-indexer/certs/admin.pem:ro
+      - ${CAFE_WAZUH_DIR}/certs/admin-key.pem:/usr/share/wazuh-indexer/certs/admin-key.pem:ro
+      - ${CAFE_WAZUH_DIR}/indexer.yml:/usr/share/wazuh-indexer/opensearch.yml:ro
+      - ${CAFE_WAZUH_DIR}/internal_users.yml:/usr/share/wazuh-indexer/opensearch-security/internal_users.yml
+    networks:
+      business-net:
+        aliases:
+          - wazuh.indexer
+    restart: unless-stopped
+
+  dashboard:
+    environment:
+      OPENSEARCH_HOSTS: '["https://wazuh.indexer:9200"]'
+      INDEXER_USERNAME: admin
+      INDEXER_PASSWORD: ${CAFE_INDEXER_PASSWORD:?Missing generated indexer password}
+      WAZUH_API_URL: https://wazuh.manager
+      DASHBOARD_USERNAME: kibanaserver
+      DASHBOARD_PASSWORD: ${CAFE_DASHBOARD_PASSWORD:?Missing generated dashboard password}
+      API_USERNAME: wazuh-wui
+      API_PASSWORD: ${CAFE_WAZUH_API_PASSWORD:?Missing generated API password}
+    volumes:
+      - ${CAFE_WAZUH_DIR}/certs/wazuh.dashboard.pem:/usr/share/wazuh-dashboard/certs/wazuh-dashboard.pem:ro
+      - ${CAFE_WAZUH_DIR}/certs/wazuh.dashboard-key.pem:/usr/share/wazuh-dashboard/certs/wazuh-dashboard-key.pem:ro
+      - ${CAFE_WAZUH_DIR}/certs/root-ca.pem:/usr/share/wazuh-dashboard/certs/root-ca.pem:ro
+      - ${CAFE_WAZUH_DIR}/dashboard.yml:/usr/share/wazuh-dashboard/config/opensearch_dashboards.yml
+      - ${CAFE_WAZUH_DIR}/wazuh.yml:/usr/share/wazuh-dashboard/data/wazuh/config/wazuh.yml
+    networks:
+      business-net:
+        aliases:
+          - wazuh.dashboard
+    depends_on:
+      - wazuh-indexer
+
+volumes:
+  wazuh_api_configuration:
+  wazuh_etc:
+  wazuh_queue:
+  wazuh_indexer_data:
+  filebeat_data:

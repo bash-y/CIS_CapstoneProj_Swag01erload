@@ -1,5 +1,5 @@
 FROM jasonish/suricata:latest@sha256:d5a3a1785299ab40918d465e54fedf8e3afeeedba76bb64b0cc74dbc20bda2c3
 
-# Let the upstream entrypoint set ownership inside the container.
-COPY configs/monitoring/suricata.yaml /etc/suricata/suricata.yaml
-COPY configs/monitoring/swagpc-custom.rules /etc/suricata/rules/swagpc-custom.rules
+# Refresh the config on startup even when Docker reuses the upstream /etc/suricata volume.
+COPY configs/monitoring/suricata.yaml configs/monitoring/swagpc-custom.rules /opt/swagpc/
+ENTRYPOINT ["/bin/sh", "-ec", "mkdir -p /etc/suricata/rules && cp /opt/swagpc/suricata.yaml /etc/suricata/suricata.yaml && cp /opt/swagpc/swagpc-custom.rules /etc/suricata/rules/swagpc-custom.rules && exec /docker-entrypoint.sh \"$@\"", "--"]
