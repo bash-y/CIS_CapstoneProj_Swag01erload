@@ -89,6 +89,9 @@ https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/blob/main/evidence/defen
 The dashboard runs locally on HTTPS port 5601. Open:
 https://127.0.0.1:5601/
 
+Inside Docker, the dashboard is 192.168.20.101:5601 and the Wazuh
+manager is 192.168.20.100. Use the loopback URL above from your browser.
+
 The certificate is issued for wazuh.dashboard. If you get a certificate
 warning, follow your lab’s local hostname and CA trust instructions
 before entering credentials. The project guide is here:
