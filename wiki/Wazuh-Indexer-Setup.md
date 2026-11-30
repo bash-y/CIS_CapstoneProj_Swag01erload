@@ -40,6 +40,54 @@ bash scripts/start-cafe-lab.sh stop
 
 Stop preserves the containers, named volumes and generated monitoring configuration. To resume, run the startup command again from the same checkout. In an isolated teaching lab, choose the intentionally vulnerable baseline with bash scripts/start-cafe-lab.sh start baseline.
 
+## Reinstall from Docker Desktop
+
+The launchers create one Compose project named swagpc-cafe. To manually
+reinstall it, stop that group in Docker Desktop, expand it, and remove its
+service containers. Keep the project’s named volumes if you want to
+retain Wazuh data. Removing the DVWA container discards its database in
+this lab. For a clean data reset, also remove only the volumes whose names
+start with swagpc-cafe_. The optional cleanup scripts below can do this
+by project.
+
+From the same checkout, run the setup command in the quick start above.
+It recreates missing containers and networks, uses any retained named
+volumes, and reuses the local Wazuh certificates and passwords.
+
+## Optional cleanup scripts
+
+Setup and cleanup are separate. Use these commands only when you want
+cleanup from the terminal. The default removes the project containers
+and networks while keeping named volumes. The data flag also removes
+the project volumes, including stored Wazuh data.
+
+Windows PowerShell:
+
+```powershell
+.\scripts\Remove-CafeLab.ps1
+.\scripts\Remove-CafeLab.ps1 -DeleteData
+```
+
+macOS and Linux:
+
+```bash
+bash scripts/remove-cafe-lab.sh
+bash scripts/remove-cafe-lab.sh --delete-data
+```
+
+Use the same local Docker engine and checkout that started the lab.
+Multiple checkouts on one engine use the same project name. Older lab
+projects still need separate handling if they occupy the required
+subnets or ports. Cached images and generated local credentials remain
+available for the next install. To create new credentials too, first
+reset the project’s volumes and then start from a fresh checkout.
+
+To check the reinstalled employee portal:
+
+```bash
+docker compose -p swagpc-cafe --env-file .cafe-wazuh/lab.env -f docker/docker-compose.yml -f docker/docker-compose.wazuh.yml -f docker/docker-compose.install.yml exec -T workstation curl -fsS http://192.168.20.20/
+```
+
 ## First startup
 
 Use a Bash terminal from the repository root with Python 3, Docker in Linux-container mode, and Compose 2.24.4 or newer. The indexer needs Linux `vm.max_map_count` of at least `262144` and its configuration allocates a 1 GiB Java heap. If the engine falls below this prerequisite, record the failure and have its administrator configure it. The generator needs access to GitHub, Docker Hub and Wazuh's certificate tooling.

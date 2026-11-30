@@ -7,12 +7,15 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
+$oldProject = $env:COMPOSE_PROJECT_NAME
 Push-Location $root
 try {
+    $env:COMPOSE_PROJECT_NAME = 'swagpc-cafe'
     $compose = @(
-        'compose', '--env-file', '.cafe-wazuh/lab.env',
+        'compose', '--project-name', 'swagpc-cafe', '--env-file', '.cafe-wazuh/lab.env',
         '-f', 'docker/docker-compose.yml',
-        '-f', 'docker/docker-compose.wazuh.yml'
+        '-f', 'docker/docker-compose.wazuh.yml',
+        '-f', 'docker/docker-compose.install.yml'
     )
     if ($Action -eq 'Start') {
         $engine = docker info --format '{{.OSType}}'
@@ -51,12 +54,15 @@ try {
             $env:LAB_MODE = $previousMode
         }
     }
-    if ($Action -eq 'Stop') {
-        docker @compose stop
-    } else {
-        docker @compose ps -a
+    if (-not (Test-Path -LiteralPath '.cafe-wazuh/lab.env')) {
+        throw 'The monitoring configuration is missing. Run commands from the checkout that started this lab.'
+    }
+    switch ($Action) {
+        'Stop' { docker @compose stop }
+        default { docker @compose ps -a }
     }
     if ($LASTEXITCODE -ne 0) { throw "Could not complete $Action. See the Docker output above." }
 } finally {
+    $env:COMPOSE_PROJECT_NAME = $oldProject
     Pop-Location
 }
