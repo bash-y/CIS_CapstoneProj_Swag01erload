@@ -1,0 +1,13 @@
+US-11 #78 business-server Wazuh agent enrolled
+Date: 2026-11-30T20:38:39Z
+Host: Darwin 27.0.0, Docker engine 29.8.1
+Command: docker exec swagpc-wazuh /var/ossec/bin/agent_control -l
+----------------------------------------------------------------
+
+Wazuh agent_control. List of available agents:
+   ID: 000, Name: swagpc-wazuh (server), IP: 127.0.0.1, Active/Local
+   ID: 001, Name: swagpc-business-server, IP: any, Never connected
+
+List of agentless devices:
+
+Exit code: 0
