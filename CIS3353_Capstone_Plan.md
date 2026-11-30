@@ -122,11 +122,13 @@ Collaborator-access confirmation and the reviewer board walkthrough were waived 
 
 ### Milestone 2 — Environment Built & Attack Demonstrated
 
-**US-3 (#44) (5 pts) — As a system architect, I want a dual-network pfSense environment so that the café guest and business networks are realistically replicated.** *(Sprint 2)*
-- [ ] Deploy pfSense firewall router with WAN, Guest (VLAN 10), and Business (VLAN 20) interfaces — *M* — **A**
-- [ ] Configure Docker networks / hypervisor virtual bridges (`guest-net` and `business-net`) — *S* — **B**
-- [ ] Document IP addressing scheme, subnets, and routing table — *S* — **C**
-- [ ] Perform baseline reachability test across subnets in the undefended state — *S* — **A**
+**US-3 (#44) (5 pts) — As a system architect, I want separate Guest and Business networks connected by an Alpine router so the café can demonstrate routing and reachability in Docker.** *(Sprint 2)*
+- [x] Deploy the Alpine router on both café networks — *M* — **A**
+- [x] Configure separate Guest and Business Docker networks — *S* — **B**
+- [x] Document addressing and routing in #81 — *S* — **C**
+- [x] Verify Guest reachability across subnets in the undefended baseline — *S* — **A**
+
+The team selected Docker bridge networks and an Alpine router for the submitted architecture. Native pfSense, tagged VLANs and a modeled WAN were part of the original proposal. Instructor acceptance of the substitution is unconfirmed. Clean installation and restart remain tracked in #106. [Baseline reachability](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/blob/main/evidence/attack/undefended-validation-20261027T055623Z.md).
 
 **US-4 (#45) (5 pts) — As a systems administrator, I want café business endpoints deployed so that target business resources exist.** *(Sprint 2)*
 - [ ] Deploy Ubuntu Linux server VM hosting business services — *M* — **B**
