@@ -200,16 +200,16 @@ Roles do **not** eliminate technical responsibilities. No member should be docum
 
 ## Individual Contribution Summary Table
 
-Assignment percentages use each member’s assigned story points divided by 99. Counts exclude duplicate and not-planned closures. A shared issue counts once for each assignee.
+Contribution % uses allocated story points. The November 29 board audit counted canonical `user-story` issues and assigned non-story issues, excluding duplicate and not-planned closures. A shared non-story issue counts for each assignee. The [published contribution record](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/wiki/Contributions) distinguishes allocations from completed work.
 
-Ant and Sebastian each receive the three assigned points for [US-19 (#130)](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/issues/130). This gives 99 points across 26 assignments. Counting each story once gives 96 points across 25 distinct stories.
+[US-19 (#130)](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/issues/130) is co-assigned to Ant and Sebastian. Ant has eight story assignments on the board, which show 32 points if the shared story is included for both assignees. The team allocation credits its three points once, under Sebastian.
 
-| Member | Assigned story points | Assigned user stories | Assigned non-story issues | Share of assigned points | Key contributions |
-| --- | ---: | ---: | ---: | ---: | --- |
-| Ant Huynh (`@UiwAntHuynhCIS`) | 32 | 8 | 21 | 32.3% | #42 US-1 Setup, #44 US-3 pfSense Dual-VLAN Architecture, #49 US-8 pfSense Segmentation, #53 US-12 Docs & Evidence, US-19 (#130), US-22 (#133), US-24 (#135), US-25 (#143) |
-| Sebastian Cadena (`@bash-y`) | 36 | 10 | 25 | 36.4% | #43 US-2 Proposal & Topology, #45 US-4 Business Server & PC, #50 US-9 Windows Endpoint Hardening, #54 US-13 Presentation & Demo, #100 US-14 Discord PR Bot, #122 US-15 Skill Scanning, #124 US-16 Project Skills, US-17 (#127), US-19 (#130), US-23 (#134) |
-| joromanii (`@joromanii`) | 31 | 8 | 10 | 31.3% | #46 US-5 DVWA & Kali Attacker, #47 US-6 Reconnaissance, #48 US-7 Web Exploit & Pivot, #51 US-10 App Security, #52 US-11 Wazuh Monitoring, US-18 (#128), US-20 (#131), US-21 (#132) |
-| **Assignment total** | **99** | **26** | | **100%** | 25 User Stories (#42–#54, #100, #122, #124, #127–#128, #130–#135, #143) |
+| **Member**     | **Assigned points** | **Allocated points** | **Allocated stories** | **Board story assignments** | **Assigned non-story issues** | **Contribution %** | **Key contributions (link issues/PRs)**               |
+| -------------- | ---------------: | ---------------: | -----------------: | --------------------------: | ----------------------------: | -----------------: | ----------------------------------------------------- |
+| Ant Huynh (`@UiwAntHuynhCIS`) | 32 | 29 | 7 | 8 | 21 | 30.2% | #42 US-1 Setup, #44 US-3 pfSense Dual-VLAN Architecture, #49 US-8 pfSense Segmentation, #53 US-12 Docs & Evidence, US-19 (#130), US-22 (#133), US-24 (#135), US-25 (#143) |
+| Sebastian Cadena (`@bash-y`) | 36 | 36 | 10 | 10 | 25 | 37.5% | #43 US-2 Proposal & Topology, #45 US-4 Business Server & PC, #50 US-9 Windows Endpoint Hardening, #54 US-13 Presentation & Demo, #100 US-14 Discord PR Bot, #122 US-15 Skill Scanning, #124 US-16 Project Skills, US-17 (#127), US-19 (#130), US-23 (#134) |
+| joromanii (`@joromanii`) | 31 | 31 | 8 | 8 | 10 | 32.3% | #46 US-5 DVWA & Kali Attacker, #47 US-6 Reconnaissance, #48 US-7 Web Exploit & Pivot, #51 US-10 App Security, #52 US-11 Wazuh Monitoring, US-18 (#128), US-20 (#131), US-21 (#132) |
+| **Team total** | **99** | **96** | **25** | **26 memberships** | | **100%** | 25 User Stories (#42–#54, #100, #122, #124, #127–#128, #130–#135, #143) |
 
 Member percentages are rounded independently to one decimal place.
 
