@@ -1,0 +1,30 @@
+US-10 #109 DVWA brute-force (undefended baseline)
+Date: 2026-11-30T20:39:44Z
+Host: Darwin 27.0.0, Docker engine 29.8.1
+Command: docker exec swagpc-kali bash /scripts/attack/dvwa-bruteforce.sh
+----------------------------------------------------------------
+=============================================
+ SwagPc Café — DVWA Brute-Force Demonstration
+ Timestamp:      20261130_203944
+ Target module:  http://192.168.20.10/vulnerabilities/brute/
+ Staff account:  admin
+ Max attempts:   6   Request delay: 1s
+=============================================
+[*] DVWA session established (security=low).
+
+  attempt 1  pw='letmein'  -> fail (rejected) http=200
+  attempt 2  pw='admin123'  -> fail (rejected) http=200
+  attempt 3  pw='coffee123'  -> fail (rejected) http=200
+  attempt 4  pw='wrongpass'  -> fail (rejected) http=200
+  attempt 5  pw='password'  -> SUCCESS (authenticated) http=200
+[*] Credentials accepted for 'admin' after 5 attempt(s).
+
+--- Summary ---
+Attempts made:        5
+Authenticated success: 1
+Rejected guesses:      4
+Infrastructure errors: 0
+Elapsed time:          5s
+RESULT: VULNERABLE — brute force guessed a valid staff password (undefended baseline).
+Evidence saved to: /evidence/attack/bruteforce-20261130_203944.txt
+Exit code: 0
