@@ -78,16 +78,17 @@
 
 - **Story points (1, 2, 3, 5)** live **only on user stories** (no story exceeds 5 points).
 - **Sizes (XS, S, M, L, XL)** live **only on subtasks**.
-- Backlog was balanced at **18 points per team member** (54 points); US-14 (5 pts, Sebastian Cadena) was added later, for 59 points total. US-15 (2 pts, Sebastian Cadena) was added after that, for 61 points total. US-16 (3 pts, Sebastian Cadena) followed, for 64 points total. US-17 through US-24 added 23 points. US-25 adds 5, bringing the backlog to 92 points.
+- Backlog was balanced at **18 points per team member** (54 points); US-14 (5 pts, Sebastian Cadena) was added later, for 59 points total. US-15 (2 pts, Sebastian Cadena) was added after that, for 61 points total. US-16 (3 pts, Sebastian Cadena) followed, for 64 points total. US-17 through US-24 added 23 points. US-25 adds 5, bringing the original backlog to 92 points. Re-estimating US-20 and US-21 at five points each brings the current total to 96.
 
 ### Milestone 1 — Proposal Approved
 
-**US-1 (#42) (3 pts) — As a team, we want a configured private repo, board, and wiki so that our project is tracked from day one.** *(Sprint 1)*
-- [ ] Create private repository; add collaborators `gdparra-edu` and `cyberknowledge` — *XS* — **A**
-- [ ] Enable Wiki; initialize Home page and documentation structure — *XS* — **C**
-- [ ] Create GitHub Project board with Iterative Development template and 2-week iterations — *S* — **A**
-- [ ] Create the four milestones (M1–M4) in the GitHub repository — *XS* — **B**
-- [ ] Finalize README with team roster, roles, and Individual Contribution Summary Table — *S* — **C**
+**US-1 (#42) (3 pts) — As a team, we want reviewers to be able to follow our work from a user story on the Project board to its issue, pull request, and supporting evidence in the public repository or Wiki.** *(Sprint 1)*
+- [x] Keep the capstone repository public. — *XS* — **A**
+- [x] Publish the Wiki home page and final report. — *XS* — **C**
+- [x] Set up the four project milestones (M1–M4). — *XS* — **B**
+- [x] Include the roster, roles, and individual contribution summary in the README. — *S* — **C**
+
+Collaborator-access confirmation and the reviewer board walkthrough were waived for US-1 and were unverified at closure.
 
 **US-2 (#43) (3 pts) — As a team, we want an approved proposal so that we have formal instructor sign-off to proceed.** *(Sprint 1)*
 - [x] Draft scenario, brainstorm sentence, and problem statement for SwagPc Café (`wiki/Proposal.md` §1) — *S* — **B**
@@ -158,9 +159,9 @@
 
 **US-19 (#130) (3 pts) — Integrate ZAP into the isolated café lab.** Assigned to @bash-y.
 
-**US-20 (#131) (3 pts) — Automate authenticated DVWA baseline scanning with ZAP.** Assigned to @joromanii.
+**US-20 (#131) (5 pts) — Automate authenticated DVWA baseline scanning with ZAP.** Assigned to @joromanii.
 
-**US-21 (#132) (3 pts) — Compare bounded ZAP active scans before and through the WAF.** Assigned to @joromanii.
+**US-21 (#132) (5 pts) — Compare bounded ZAP active scans before and through the WAF.** Assigned to @joromanii.
 
 **US-22 (#133) (3 pts) — Correlate ZAP requests with WAF, Suricata and Wazuh evidence.** Assigned to @UiwAntHuynhCIS.
 
@@ -183,12 +184,12 @@
 - [ ] Implement local account least-privilege and password policies — *S* — **B**
 - [ ] **Verification Test:** Re-attempt direct connection/access to employee PC from guest node; verify connection rejected — *M* — **C**
 
-**US-10 (#51) (3 pts) — As an application security engineer, I want web application defenses implemented so that web exploits are mitigated.** *(Sprint 5)*
+**US-10 (#51) (2 pts) — As an application security engineer, I want web application defenses implemented so that web exploits are mitigated.** *(Sprint 5)*
 - [ ] Harden DVWA security settings (increase security level to High/Impossible or implement input sanitization) — *S* — **C**
 - [ ] Implement reverse proxy / web application access controls restricting web portal management — *S* — **B**
 - [ ] **Verification Test:** Re-run identical web exploit payloads; verify HTTP 403 or sanitized responses with logs — *M* — **A**
 
-**US-11 (#52) (5 pts) — As a SOC analyst, I want Suricata IDS and Wazuh SIEM deployed so that network and endpoint attacks generate alerts.** *(Sprint 5)*
+**US-11 (#52) (3 pts) — As a SOC analyst, I want Suricata IDS and Wazuh SIEM deployed so that network and endpoint attacks generate alerts.** *(Sprint 5)*
 - [ ] Deploy Suricata IDS monitoring traffic across the network interfaces — *M* — **A**
 - [ ] Deploy Wazuh manager and configure Wazuh agents on the Linux server and Windows PC — *M* — **C**
 - [ ] Configure custom alert rules for reconnaissance scans and web exploitation attempts — *S* — **B**
@@ -202,12 +203,12 @@
 
 **US-24 (#135) (3 pts) — Document ZAP findings, before/after results and detection evidence.** Assigned to @UiwAntHuynhCIS.
 
-**US-12 (#53) (4 pts) — As a documentation lead, I want a comprehensive Wiki report with before-and-after evidence so that the capstone is fully documented.** *(Sprint 6)*
+**US-12 (#53) (5 pts) — As a documentation lead, I want a comprehensive Wiki report with before-and-after evidence so that the capstone is fully documented.** *(Sprint 6)*
 - [ ] Compile complete Build, Attack, and Defend sections in the GitHub Wiki — *M* — **C**
 - [ ] Format before vs. after side-by-side comparison tables, screenshots, and log snippets — *M* — **A**
 - [ ] Cross-check that the README contribution table matches the GitHub Project board exactly — *S* — **B**
 
-**US-13 (#54) (3 pts) — As a team, we want a polished presentation slide deck and rehearsed demo so that our final presentation succeeds.** *(Sprint 6)*
+**US-13 (#54) (5 pts) — As a team, we want a polished presentation slide deck and rehearsed demo so that our final presentation succeeds.** *(Sprint 6)*
 - [ ] Create capstone presentation slide deck covering scenario, attack, defense, and outcomes — *S* — **B**
 - [ ] Script and rehearse the live/recorded demonstration video backup — *S* — **A**
 - [ ] Conduct full team dry-run rehearsal — *S* — **C**
@@ -218,10 +219,10 @@
 
 | Team Member | GitHub | Assigned Stories | Total Points | % Contribution |
 |---|---|---|---|---|
-| **Ant Huynh** | `@UiwAntHuynhCIS` | US-1 (3), US-3 (5), US-8 (5), US-12 (partial / 5), US-22 (#133), US-24 (#135), US-25 (#143) | **29 pts** | **31.5%** |
-| **Sebastian Cadena** | `@bash-y` | US-2 (3), US-4 (5), US-9 (5), US-13 (partial / 5), US-14 (5), US-15 (2), US-16 (3), US-17 (#127), US-19 (#130), US-23 (#134) | **36 pts** | **39.1%** |
-| **joromanii** | `@joromanii` | US-5 (3), US-6 (5), US-7 (5), US-10 (partial / 5), US-18 (#128), US-20 (#131), US-21 (#132) | **27 pts** | **29.3%** |
-| **Total Team Backlog** | | **25 User Stories** | **92 pts** | **100%** |
+| **Ant Huynh** | `@UiwAntHuynhCIS` | US-1 (3), US-3 (5), US-8 (5), US-12 (5), US-22 (#133), US-24 (#135), US-25 (#143) | **29 pts** | **30.2%** |
+| **Sebastian Cadena** | `@bash-y` | US-2 (3), US-4 (5), US-9 (5), US-13 (5), US-14 (5), US-15 (2), US-16 (3), US-17 (#127), US-19 (#130), US-23 (#134) | **36 pts** | **37.5%** |
+| **joromanii** | `@joromanii` | US-5 (3), US-6 (5), US-7 (5), US-10 (2), US-11 (3), US-18 (#128), US-20 (#131), US-21 (#132) | **31 pts** | **32.3%** |
+| **Total Team Backlog** | | **25 User Stories** | **96 pts** | **100%** |
 
 Member percentages are rounded independently to one decimal place.
 
