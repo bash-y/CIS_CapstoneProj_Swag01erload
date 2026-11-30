@@ -9,7 +9,7 @@ Use with the [presentation](swagpc-capstone.html). The six-minute schedule is a 
 | 2:00–3:30 | **Defend.** On the same Guest-to-DVWA path, compare the same destination and port before and after router segmentation. Read the timeout line aloud. The historical suite classified the HTTP result incorrectly. | [Direct checks](../../evidence/verification/segmentation-ground-truth.txt). Guest ping changed from replies to 100% loss; HTTP changed from 302 to a timeout. |
 | 3:30–4:45 | **Web defense.** Switch to the recorded three-segment layout. Show the benign lookup and blocked requests together, then the direct-origin result. Explain which responses came from the WAF. | [14:33:06 UTC WAF run](../../evidence/defense/segmented-verify-20261027T143306Z.txt). Benign lookup 200, tested requests 403, direct origin unreachable, nine checks passed. |
 | 4:45–5:30 | **Endpoint.** Explain why the workstation comparison used open routing. Show the host counters so the audience can identify which device enforced the policy. | [Alpine endpoint comparison](../../evidence/verification/us9-endpoint-hardening.md). Three ping replies before hardening, 100% loss afterward, six matches on each host LOG and DROP rule. |
-| 5:30–6:00 | **Close.** Name what still needs evidence: a correlated router denial (#104) and end-to-end Suricata-to-Wazuh delivery (#107). | Use the Outcomes slide. Keep the 60-second detection target labeled as a target. |
+| Close | **Monitoring.** Show the matching Guest event in Suricata and Wazuh. Explain the time from starting the ping check to observing the matching dashboard result. | [Recorded dashboard check](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/blob/054d4e7f2d0330b644c1975aeaf29654347fa0f6/evidence/defense/us11-dashboard-timing-20261130T011935Z.md). The result appeared after 13.17 seconds against a 60-second target. [Router denial evidence](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/issues/104). |
 
 ## Run the employee portal live on Windows
 
@@ -33,3 +33,14 @@ If Docker reports an overlapping address pool, check which network already owns 
 The build artifact records `sh scripts/testing/verify-workstation-to-server.sh`. For segmentation, the direct-check artifact records the Guest probes against DVWA at `192.168.20.10`, including HTTP on port 80 and ping. For the three-segment result, the [network layout](../../wiki/Network-Segmentation.md) identifies the WAF verification script and topology parameters. The linked evidence is historical; the exact runtime checkout SHA is absent from these records. Git revisions containing the build, segmentation comparison, WAF result and endpoint comparison are respectively `a292e25`, `d322576`, `ff42af2` and `c9a8b81`.
 
 Choose a live demo or present the slides and saved screenshots while speaking. The presenter can rehearse alone. Open the deck in presentation view and check that the diagram, baseline and defended results are readable. Note the UTC start and finish, actual duration, slide numbers, observations and source links. Identify the revision and mode for each example where known. Label saved evidence with its original date. For live checks, record service readiness, commands, and expected and actual results. If a service fails, switch to its saved result and note the interruption. Reuse applicable evidence from #128. Link the deck, cue sheet, evidence index and rehearsal notes in #108 after the run. Video is optional.
+
+
+## Presenter preflight, November 29, 2026 (Central)
+
+[Open the 22-slide presentation](https://github.com/bash-y/CIS_CapstoneProj_Swag01erload/blob/7ca00d5f96285b24e734665e4404dfec04f0ea23/Documentation/presentation-stuff/SwagPc-Cafe-Final-Presentation.pptx). Use the saved baseline and defended comparisons above. For the live employee example on the installed café lab, the workstation (192.168.20.25) and business server (192.168.20.20) were running at 01:26:20 UTC on November 30. The command below returned HTTP/1.0 200 OK with exit code 0. This check used the existing deployment. Its checkout and selected mode were unverified.
+
+```text
+docker exec swagpc-cafe-workstation-1 wget -S -O /dev/null -T 5 http://192.168.20.20/
+```
+
+This preflight covers the employee portal. Record the presenter's actual start and finish times and presentation-view observations during the spoken rehearsal.
